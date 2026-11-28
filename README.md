@@ -223,7 +223,7 @@ Use the versions and platform instructions in the partner repository rather than
 
 ### Local Setup
 
-1. Clone the [partner repository](https://github.com/cheapreats/ce) and check out the team's integration revision for the features being tested. Use compatible backend and mobile code; the custom Transactions feature reuses the calculation implementation.
+1. Clone the [partner repository](https://github.com/cheapreats/ce) and check out the revision for the feature being tested. The [D4 release (`D4-team3`)](https://github.com/cheapreats/ce/releases/tag/D4-team3) tags the `main` commit that contains the merged widget workflow, and pins each feature still under partner review to its own commit; [D4 submission](deliverables/D4.md) lists the same revisions. The open feature branches conflict with each other, so run each open feature from its own commit rather than combining them. Custom Transactions views ([cheapreats/ce#8481](https://github.com/cheapreats/ce/pull/8481)) are stacked on custom calculations ([cheapreats/ce#8185](https://github.com/cheapreats/ce/pull/8185)), so its commit includes both.
 2. Follow the partner's [local-development instructions](https://github.com/cheapreats/ce/blob/main/docs/agents/local-development.md) and [Docker-backed setup](https://github.com/cheapreats/ce/blob/main/dev/README.md). Install mobile dependencies from `sba-mobile/` with `npm ci`.
 3. Prepare the [API configuration](https://github.com/cheapreats/ce/blob/main/sf1/api/.env.example) and [mobile configuration](https://github.com/cheapreats/ce/blob/main/sba-mobile/.env.example). Set the mobile API address for the device or emulator. Keep provider keys on the server; `EXPO_PUBLIC_*` values are bundled with the app and must not contain secrets.
 4. Start the backend and its local dependencies using the documented setup, then run `make dev-status` from the partner repository root. Configure authorized model access for natural-language walkthroughs; deterministic test fixtures can exercise supported local flows without a live model.
@@ -360,10 +360,10 @@ Use descriptive branch names such as `feat/<ticket-id>-<description>`, `fix/<tic
 | Environment | Access and deployment workflow |
 | --- | --- |
 | Local development | Docker-backed dependencies, Go/Bazel services, and an Expo development client. Developers configure a local API address and use authorized sample accounts. |
-| Partner development | Railway configuration declares development resources alongside production. The [automatic synchronization workflow](https://github.com/cheapreats/ce/blob/main/.railway/README.md#automatic-synchronization) manages the declared infrastructure; use the team's designated test build and compatible backend revision. |
-| Release / production | Savi's API uses the partner-managed Railway project and [API Dockerfile](https://github.com/cheapreats/ce/blob/main/sf1/api/Dockerfile). The partner controls mobile distribution through EAS and platform release tooling. |
+| Partner development | Railway declares a development environment alongside production. On every push to `main`, the [Railway configuration workflow](https://github.com/cheapreats/ce/blob/main/.railway/README.md#automatic-synchronization) automatically plans and applies the declared configuration to development. Use the team's designated test build and compatible backend revision. |
+| Release / production | On the same `main` push, the workflow automatically applies the configuration to production, and Railway builds and deploys the repository-backed services from `main`, including the API through its [Dockerfile](https://github.com/cheapreats/ce/blob/main/sf1/api/Dockerfile). The partner controls mobile distribution through EAS and platform release tooling. |
 
-The [production topology](https://github.com/cheapreats/ce/blob/main/docs/production-topology.md) documents services and ingress, and [deployment history](https://github.com/cheapreats/ce/deployments) identifies actual deployed revisions. Infrastructure synchronization and application releases are separate operations. The [iOS EAS workflow](https://github.com/cheapreats/ce/blob/main/.github/workflows/expo_build_ios.yaml) is manually dispatched by the partner. Use the [API health endpoint](https://api-v2.financesavi.com/healthz) for a basic availability check, followed by the relevant feature walkthrough.
+Deployment is automatic once a change reaches `main`; no one deploys by hand. GitHub's [deployment history](https://github.com/cheapreats/ce/deployments) records a development and a production run for each `main` push. Our merged widget work is deployed this way; features still in open pull requests reach both environments when the partner merges them. The [production topology](https://github.com/cheapreats/ce/blob/main/docs/production-topology.md) documents services and ingress. Configuration sync and service deploys run separately, so check the deployed service's revision before claiming a feature is live. The [iOS EAS workflow](https://github.com/cheapreats/ce/blob/main/.github/workflows/expo_build_ios.yaml) is manually dispatched by the partner. Use the [API health endpoint](https://api-v2.financesavi.com/healthz) for a basic availability check, followed by the relevant feature walkthrough.
 
 For handover, record the tested code revision, mobile build, backend environment, required feature flags, and sample-data setup together. Keep deployment credentials private. The same details let a reviewer reproduce the demonstration and a maintainer distinguish configuration issues from application behavior.
 
@@ -383,6 +383,7 @@ Keep UI behavior consistent with Savi components. Keep financial values backed b
 
 ## Deliverable Documents
 
+- [D4 submission: release, pull requests and owners](deliverables/D4.md)
 - [D3 individual contributions](deliverables/D3/Individual_Contributions_Deliverable3.md)
 - [D3 product evolution](deliverables/D3/product-evolution.md)
 - [D2 individual contributions](deliverables/D2/Individual_Contributions_Deliverable2.md)
@@ -391,7 +392,7 @@ Keep UI behavior consistent with Savi components. Keep financial values backed b
 - [D1 technical design](deliverables/D1/technical-design.md)
 - [D1 implementation and validation plan](deliverables/D1/implementation-and-validation-plan.md)
 
-The D1 documents record the original requirements and design. D2 and D3 documents preserve the work and decisions for those deliverables. This README describes the widget workflow and the additional Phase 2 capabilities, with implementation references for each.
+The D1 documents record the original requirements and design. D2, D3 and D4 documents preserve the work and decisions for those deliverables. This README describes the widget workflow and the additional Phase 2 capabilities, with implementation references for each.
 
 ## Phase 2 Improvement Highlight
 
