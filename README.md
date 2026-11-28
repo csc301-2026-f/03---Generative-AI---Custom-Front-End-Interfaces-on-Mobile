@@ -8,30 +8,43 @@
 - **Email:** ralphpalxyz@gmail.com
 - **Secondary contact:** Not designated
 
-Savi Finance is a personal finance platform that helps individuals and households organize accounts, understand spending, and track savings goals. Our team is extending its existing mobile application with customizable AI-generated financial widgets.
+Savi Finance is a personal finance platform that helps individuals and households organize accounts, understand spending, and track savings goals. Our team extends its existing mobile application with AI-generated financial widgets and natural-language customization.
 
 ## Description about the Project
 
-Savi AI Widgets allows users to describe the financial information they want to see and create a personalized dashboard widget within the Savi Finance mobile app.
+Savi AI Widgets lets users describe the financial information they want to see, review a proposed view, and save it within the Savi Finance mobile app.
 
-Fixed dashboards do not suit every user's needs. Our feature helps users create, save, refine, and reuse useful financial views without manually configuring charts and other components. The intended users are individuals and households who want to understand their spending through views suited to their needs.
+Fixed dashboards do not suit every user's needs. Our original scope focuses on creating, saving, refining, and reusing financial widgets without manually building reports. The intended users are individuals and households who want to understand their finances through views suited to their needs.
 
-This repository contains Team 3's CSC301 deliverable documents. The application code lives in the partner's private [Savi Finance codebase](https://github.com/cheapreats/ce). Our scope is the AI-widget workflow; Savi's existing banking integrations and other finance features are provided by the partner.
+**Phase 2 extends the project beyond the original MVP scope.** We added bounded custom financial calculations, custom Transactions views, Wallet account-field customization, account-folder actions, and app-theme generation. These additions let users personalize more of the app through Ask Savi. Conversations about a saved widget's figures and month-by-month browsing also extend the original widget workflow. Refinement, Undo, persistence, and authorization remain part of the original requirements rather than being counted again as new Phase 2 features.
+
+This repository contains Team 3's CSC301 deliverable documents. Application code lives in the partner's private [Savi Finance codebase](https://github.com/cheapreats/ce). Our scope is these AI-assisted customization workflows; Savi's existing banking integrations, ledger, authentication, and deployment infrastructure are provided by the partner.
 
 ## Key Features
 
-The following features are implemented in team feature branches and demonstrated through the partner review. Inclusion in a particular app build depends on integration of the corresponding branches; these links identify the implementation evidence, rather than a published D2 build.
+### Original Widget Workflow
 
 | Use case | User-facing behavior | Implementation evidence |
 | --- | --- | --- |
-| Generate a supported financial view | Describe a view in Ask Savi, confirm the account and period, and preview financial data retrieved by the backend. Supported views include category spending, monthly expense total, expense trend, expense comparison, and transaction list. | [PR #6593](https://github.com/cheapreats/ce/pull/6593) |
-| Compare and save designs | Preview alternative presentations and save a preferred widget design. | [PR #6598](https://github.com/cheapreats/ce/pull/6598) |
-| Reopen and refresh saved widgets | Load a saved widget without regenerating its design. Refresh its authorized financial data while preserving the saved layout. | [PR #6586](https://github.com/cheapreats/ce/pull/6586) |
-| Manage widget visibility | Browse built-in, local, and saved native widgets in one library; show or hide entries on Overview while retaining them in the library. | [US-03 documentation](https://github.com/cheapreats/ce/tree/fcf6f277ca8e46b70e556ecdf5ec0a4777d7229d/docs/ai-widgets/US-03) |
-| Refine a saved widget | Request a supported change, compare the preview, and use Undo/Redo while reviewing refinements. | [PR #6736](https://github.com/cheapreats/ce/pull/6736) |
-| Remove an unwanted widget | Remove a widget from the library and dashboard with confirmation, cancellation, and undo support. | [PR #6602](https://github.com/cheapreats/ce/pull/6602) |
+| Generate a supported financial view | Describe a view in Ask Savi, confirm its scope, and preview category spending, monthly expense total, expense trend, expense comparison, or a transaction list. | [PR #6593](https://github.com/cheapreats/ce/pull/6593) |
+| Compare and save designs | Browse Bar, Donut, and daily Line previews for category spending; other supported views provide one preview. Edit scope before saving one private definition and adding it to Overview. | [PR #6598](https://github.com/cheapreats/ce/pull/6598), [confirmation UI improvements](https://github.com/cheapreats/ce/pull/8394) |
+| Reopen and refresh saved widgets | Load the saved definition without regenerating its design, then refresh authorized financial data. | [PR #6586](https://github.com/cheapreats/ce/pull/6586) |
+| Manage widget visibility | Browse the widget library and show or hide entries on Overview without deleting the saved widget. | [US-03 documentation](https://github.com/cheapreats/ce/tree/main/docs/ai-widgets/US-03) |
+| Refine a saved widget | Request a supported presentation change, compare Before/After, and explicitly Apply or Discard. Undo/Redo navigates accepted design revisions. | [PR #6736](https://github.com/cheapreats/ce/pull/6736) |
+| Remove an unwanted widget | Remove a widget from the library and dashboard with confirmation, cancellation, and undo support. Imported copies remain independent. | [PR #6602](https://github.com/cheapreats/ce/pull/6602) |
 
-The team recorded a demonstration of widget creation, refinement, preview comparison, and Undo/Redo. The partner accepted the basic functionality and requested UI improvements. See the [D2 review](deliverables/D2/iteration-02-review.md) for feedback and remaining integration work.
+### Phase 2 Extensions Beyond the Original Scope
+
+| Use case | User-facing behavior | Implementation evidence |
+| --- | --- | --- |
+| Create a custom financial calculation | Describe a calculation, clarify its meaning, confirm inputs, preview the formula and results, and save a reusable private calculation. Includes monthly net cash flow and supported monetary or percentage outputs. | [PR #8185](https://github.com/cheapreats/ce/pull/8185) |
+| Create a custom Transactions view | Choose multiple owned accounts, dates, filters, grouping, comparisons, and supported formulas; preview and apply the result to Transactions as a saved view. | [PR #8481](https://github.com/cheapreats/ce/pull/8481) |
+| Customize Wallet account fields | Preview and show supported account details, such as interest rate, credit limit, available credit, utilization, or payment due day, on Wallet cards. Hide fields and undo the change. | [PR #8326](https://github.com/cheapreats/ce/pull/8326) |
+| Organize account folders through chat | Review and confirm removal of all account folders, leaving accounts ungrouped; Undo restores the previous grouping. Accounts and transactions are not deleted. | [PR #8468](https://github.com/cheapreats/ce/pull/8468) |
+| Design an app theme | Describe an appearance, edit supported colors, try the theme, then Keep or Revert. The saved custom theme belongs to the signed-in account. | [PR #7727](https://github.com/cheapreats/ce/pull/7727) |
+| Explore a saved widget's figures | Ask questions about the widget's authorized figures and browse earlier months without overwriting its saved financial scope. | [PR #6736](https://github.com/cheapreats/ce/pull/6736) |
+
+The [D2 review](deliverables/D2/iteration-02-review.md) and [D3 product evolution](deliverables/D3/product-evolution.md) record partner feedback and the development of the original workflow. The tables above describe functionality; the linked PRs provide implementation and verification details.
 
 ### Key Use Cases
 
@@ -39,76 +52,151 @@ The team recorded a demonstration of widget creation, refinement, preview compar
 
 **User story:** As a Savi user, I want to describe a financial view so I can see the information that matters to me.
 
-The user submits a request through Ask Savi and confirms the account and period. The backend retrieves authorized financial data and returns a supported view. The generation work supports category spending, monthly expense total, expense trend, expense comparison, and transaction lists. Financial amounts come from backend calculations; AI interprets the request and selects supported presentation options.
+The user submits a request through Ask Savi and confirms the account, month, and timezone. The backend retrieves authorized financial data and returns a supported view. AI interprets the request; financial amounts come from backend queries and calculations. Unsupported or ambiguous requests are rejected or clarified before creating a saved widget.
 
 #### Preview and choose a design
 
 **User story:** As a Savi user, I want to compare presentations before saving a widget so I can choose one that is easy to understand.
 
-The design-selection flow provides alternative previews of the requested information and saves the selected design. Supported presentations use native components rather than executing arbitrary AI-generated code.
+Category spending offers Bar, Donut, and Line through a carousel. Bar and Donut compare categories; Line shows daily spending for the same account, month, and total. Monthly total, expense trend, comparison, and transaction list each provide one preselected preview. Account, month, timezone, and independent transfer/excluded-transaction filters can be edited before saving. Cancelling saves nothing; retrying a save does not create another widget.
 
 #### Save, reopen, and refresh
 
 **User story:** As a Savi user, I want to reopen a saved widget so I can reuse it without repeating my request.
 
-Saved native widgets retain the design separately from their financial query and data snapshot. Loading and refreshing retrieve authorized financial data while preserving the layout. The library brings built-in, local, and saved native widgets together with search and filters.
+The backend stores the private native definition, including its component tree and financial query plan, separately from refreshed data. The app records dashboard placement on the device. Reopening and refreshing use the stored definition without a generation call. If cloud saving succeeds but dashboard placement fails, the app preserves the saved design and supports retrying placement.
 
 #### Organize the dashboard
 
 **User story:** As a Savi user, I want to choose which widgets appear on Overview so useful information is easy to reach.
 
-Show/hide controls connect library entries to Overview preferences. Hiding a widget keeps it available in the library. The initial generation flow also supports adding a device-local snapshot to Home. Pinning and reordering remain part of the broader MVP plan; the D2 evidence above specifically documents visibility management.
+The widget library connects built-in and saved entries to Overview visibility preferences. Initial saving adds the widget to Overview; hiding it preserves its cloud definition. Dashboard placement is device-local and scoped to the profile, rather than a replacement for cloud storage.
 
 #### Refine a widget and undo changes
 
-**User story:** As a Savi user, I want to request a supported refinement and compare it before accepting so I can improve a design without starting over.
+**User story:** As a Savi user, I want to review a supported refinement before accepting it so I can improve a design without starting over.
 
-The refinement work supports preview comparison and Undo/Redo while reviewing changes. Section-level refinement and preservation of unrelated content are part of the intended workflow; availability depends on the integrated feature revision.
+The saved-widget editor supports conversational presentation changes with Before/After previews, Apply, Discard, and further editing. Accepted revisions support Undo/Redo, and revision checks prevent concurrent edits from silently overwriting each other. Financial scope remains protected during presentation refinement. Questions about figures and earlier-month browsing are additional interactions; browsing does not rewrite the saved period.
 
 #### Remove an unwanted widget
 
 **User story:** As a Savi user, I want to remove a widget I no longer need so my collection stays organized.
 
-Removal updates the library and dashboard, with confirmation, cancellation, and undo support. Imported copies remain independent. Drag-to-remove is ongoing work rather than part of the documented D2 scope.
+Removal updates the library and dashboard, with confirmation, cancellation, and undo support. Imported copies remain independent. Removing an entry does not claim permanent erasure of all historical database records.
+
+#### Create a custom financial calculation
+
+**User story:** As a Savi user, I want to describe a financial calculation so I can answer a personal question without building a spreadsheet.
+
+For a request such as combining spending and savings, Ask Savi clarifies whether the user wants addition or separate displayed values and what "savings" means. The user confirms accounts, dates, timezone, and currency before evaluation. The backend evaluates the validated plan and returns labeled amounts or percentages. The app explains the formula, and authorized source details load on demand. The calculation can be saved, reopened, refreshed, and edited for a new scope without repeating AI interpretation.
+
+Supported operations include addition, subtraction, ratios, scaling, and explicit period comparisons. These are bounded calculations over approved financial inputs, not arbitrary code execution. Incompatible periods, unsupported currency combinations, missing inputs, and division by zero produce explicit errors rather than invented values.
+
+#### Create a custom Transactions view
+
+**User story:** As a Savi user, I want to describe how to organize my transactions so I can inspect relevant activity without rebuilding filters each time.
+
+The user can combine owned accounts, a supported date range, search or category filters, category/merchant grouping, comparison periods, and a supported formula. The preview shows the resulting summary and scope. **Apply to Transactions** activates and saves the view, reusing an identical saved view when available. Saved views appear in a carousel and support grouping, details, renaming, and deletion. Relative periods advance when reopened; fixed periods retain their dates.
+
+Cancelling before Apply leaves Transactions unchanged. If saving fails after applying, the app distinguishes the active view from its saved state. Oversized queries ask the user to narrow the scope.
+
+#### Customize Wallet account fields
+
+**User story:** As a Savi user, I want relevant account details visible on Wallet cards so I can check them without opening each account.
+
+Ask Savi prepares a proposal for one account using the requested supported fields. The user confirms the account, reviews a native Wallet preview, and chooses **Show on Wallet**. The catalog covers rates, credit limits and utilization, loan terms and payments, statement/payment days, and applicable dates. Missing or inapplicable fields are not fabricated. Owners can change the displayed fields; collaborators can see the owner's selection. Fields can be hidden from Wallet with Undo.
+
+#### Organize account folders through chat
+
+**User story:** As a Savi user, I want to remove account grouping through Ask Savi so I can return to an ungrouped Wallet.
+
+The confirmation card lists the device's account folders before the user chooses **Remove all folders**. The action changes local grouping only. Undo restores the previous grouping, including automatically generated groups, while that card remains mounted; it is not a persistent history after reopening the chat. This workflow does not create, rename, or remove an individual named folder.
+
+#### Design an app theme
+
+**User story:** As a Savi user, I want to describe an app appearance and try it before saving so I can personalize Savi comfortably.
+
+Ask Savi proposes a named theme with supported colors, roundness, and text-size presets. The user can edit colors and select **Try it** without saving. **Keep** saves the custom theme to the signed-in account; **Revert** restores the previous appearance. Settings can select or remove the saved theme. Validation checks supported properties and specified contrast pairs; this feature customizes theme tokens rather than generating arbitrary screen layouts.
 
 ### Scope and Remaining Work
 
-The broader MVP includes reusable design sharing, dashboard reordering, and additional financial contexts such as balances and savings-goal progress. These should not be assumed available in a D2 build solely because they appear in the D1 plan. Remaining work includes completing branch integration, testing the combined flow, and addressing the partner's UI feedback.
+The original MVP remains the baseline for the widget lifecycle. Phase 2 adds the capabilities above beyond that original scope; it does not make every conceivable natural-language request executable. Calculations use approved operations and inputs, custom Transactions views have bounded dates and query sizes, and Wallet proposals target one account. The original monthly-widget selector remains single-account even when several choices are listed.
+
+Calculation version 1 uses a single supported currency with two minor-unit digits and does not perform currency conversion. Theme changes affect components that consume the supported theme tokens; they do not replace every fixed style in the app. Reusable design sharing and arbitrary user-generated executable code are outside the walkthroughs documented here.
 
 ## Instructions
 
 ### Access the System
 
-The feature runs within the existing Savi Finance mobile application. Reviewers need a team-enabled test build and an authorized account with sample financial data. This course repository contains documentation rather than a runnable application. Distribution links and test-account details are outside this README update.
+The features run within the existing Savi Finance mobile application. Reviewers need a team-enabled test build and an authorized test account containing sample financial data. Request the build and access details from the team through the approved private channel. This course repository contains documentation, not a runnable copy of the app.
 
 ### User Walkthrough
 
-These steps describe the feature workflow in a team-enabled Savi test build. Sign in with an authorized test account containing sample financial data. An ordinary production installation may not contain the team's feature branches.
+Use sample accounts with income, expenses, refunds, and transfers, plus a period without eligible transactions. Theme generation requires the configured `app_theme_generation` feature flag and a compatible client. The following examples describe desired requests; account names and periods should match the test data.
 
 ### Create a financial view
 
-1. Open **Ask Savi** and enter a request such as “Show my monthly expenses by category.”
-2. Select or confirm the requested account and month when prompted. Use an account and period containing sample transactions.
-3. Review the generated preview. Check its account, period, category labels, and amounts against the selected financial context.
-4. Where alternative designs are available, compare their presentations and save the preferred design. Use **Add to Home** when offered to display a generated snapshot on Home.
+1. Open **Ask Savi** and enter a request such as "Show my monthly expenses by category."
+2. Confirm an account, month, and timezone. Review the transfer and excluded-transaction switches; use **Filter details** for their rules.
+3. Generate the preview and check its scope, labels, and amounts. For category spending, browse the Bar, Donut, and daily Line designs.
+4. Use **Edit** to change scope before saving, or cancel to leave the preview unsaved.
+5. Choose a design and save it to the dashboard. Use **View widget** to locate the saved result.
 
-**Expected result:** The app displays the requested supported view using backend financial data. If the selected period has no eligible expenses, it displays an empty-data message instead of fabricated values.
+**Expected result:** One private definition is saved and appears on Overview. The selected monthly comparison uses that month and the previous calendar month. Empty data and failed retrieval are distinguished from valid zero spending.
 
 ### Reopen and organize widgets
 
 1. Open **Customize Widgets** and locate a saved widget using the library's search or filters.
-2. Open it to view the saved design with refreshed financial data; refreshing does not require generating a new design.
-3. Use the eye control to show or hide the widget on Overview. Return to Overview to check the result.
+2. Open it and refresh its financial data without generating a new design.
+3. Show or hide the widget on Overview, then return to Overview to check the result.
 
-**Expected result:** Hiding a widget removes it from Overview while keeping it available in the library. Saved native widgets and device-local Home snapshots use different storage paths; local snapshots are scoped to the profile and cleared on sign-out.
+**Expected result:** Hiding preserves the saved definition. Reopening uses the saved scope and current account permissions; device placement and the cloud definition have separate storage responsibilities.
 
 ### Refine or remove a widget
 
-1. Open a saved widget and request a supported refinement to its presentation.
-2. Review the proposed preview before accepting it. Use Undo/Redo to compare the available revisions.
-3. To remove a widget, open its menu and choose removal. First cancel to check that it remains available, then confirm removal and check the library and dashboard. Use undo if offered.
+1. Open a saved native widget and request a supported presentation change.
+2. Compare Before/After, then Apply or Discard. Use Undo/Redo to inspect accepted revisions.
+3. Ask a question about its figures, or browse earlier months on a supported monthly widget. Return to the saved month before editing its design.
+4. To remove a widget, open its removal menu. First cancel to check that it remains available, then confirm and check the library and dashboard. Use undo if offered.
 
-**Expected result:** Refinement allows a preview before acceptance. Removal affects the selected widget; imported copies remain independent. Drag-to-remove is ongoing work and is not part of the documented D2 release scope.
+**Expected result:** Unaccepted previews do not replace the saved definition. Design refinement preserves financial scope; browsing does not save a different month. Removal affects the selected widget, not imported copies.
+
+### Create and reuse a custom calculation
+
+1. Ask for a calculation such as "Show my spending plus transfers into savings for November."
+2. Answer clarification questions and confirm the exact accounts, period, timezone, and currency.
+3. Review the formula, labeled result, and available source details before saving.
+4. Save the calculation, reopen it from saved calculations or Overview, and refresh it.
+5. Edit its account or date scope, preview the result, then save or cancel the edit.
+
+**Expected result:** The backend computes the result from authorized data. A saved scope edit retains the widget's identity and dashboard placement; cancellation preserves the previous definition. Refreshing does not ask the model to rebuild the formula.
+
+### Create a custom Transactions view
+
+1. Explicitly ask for a Transactions view, for example "Create a Transactions view of last month's restaurant expenses grouped by merchant."
+2. Review accounts, dates, filters, grouping, and any comparison or formula in the preview and Details sheet.
+3. Choose **Apply to Transactions**, then open Transactions and select the saved view in the carousel.
+4. Open a group to inspect its transactions. Change the view and save changes or save as a new view when needed.
+
+**Expected result:** The summary, grouping, and transaction list use the selected scope. Undo clears the active custom view and removes only a saved view newly created by that Apply. It preserves an existing identical saved view and does not restore a previously active view.
+
+### Personalize the Wallet
+
+1. Ask to show an applicable field, such as the interest rate on a savings account.
+2. Confirm the account, review the preview, and choose **Show on Wallet**. Open Wallet to check the field.
+3. Hide the field and use Undo to restore it.
+4. Separately, ask to remove all account folders. Review the listed folders, confirm removal, and use Undo to restore grouping.
+
+**Expected result:** Account-field preferences are saved on the account. Folder removal affects only local grouping; accounts, balances, and transactions remain intact.
+
+### Try and save a theme
+
+1. Ask for a theme in Ask Savi, or open **Account → Theme → Create a theme with Ask Savi**.
+2. Review the proposal and adjust its supported colors.
+3. Choose **Try it**, inspect the app, then **Revert** to check that the previous theme returns.
+4. Try the theme again and choose **Keep**. Use theme settings to select or remove the saved theme.
+
+**Expected result:** Trying a theme is temporary; keeping it saves the account's custom theme. A failed save leaves the trial available rather than claiming success.
 
 ## Development Requirements
 
@@ -116,28 +204,30 @@ These steps describe the feature workflow in a team-enabled Savi test build. Sig
 
 | Technology | Purpose |
 | --- | --- |
-| TypeScript and React Native | Mobile screens, widget previews, and interaction logic. |
+| TypeScript and React Native | Mobile screens, native rendering, preview cards, and interaction logic. |
 | Expo / EAS | Mobile development and build tooling used by the partner application. |
-| Styled Components and Savi UI components | Styling and consistency with the existing app. |
-| Go and Bazel | Backend RPC handlers, financial queries, validation, builds, and tests. |
-| OpenRouter | Shared server-side model client for bounded request interpretation and presentation choices. |
-| Git and GitHub | Source control, pull requests, review, and automated checks. |
+| Styled Components and Savi UI components | Styling and integration with the app's theme system. |
+| Go and Bazel | Backend RPC handlers, authorized queries, calculation evaluation, builds, and tests. |
+| MongoDB | Private widget definitions and revisions, saved views, account fields, and custom-theme settings. |
+| Redux and AsyncStorage | Active UI state, caches, device placement, and local folder preferences. |
+| OpenRouter | Server-side model access for bounded request interpretation and proposals. |
+| Git and GitHub Actions | Source control, pull requests, review, and automated checks. |
 
-The earlier plan mentioned Gemini Flash / Antigravity for AI-related work. The widget implementation described here uses the shared OpenRouter client; development assistants are separate from the application's runtime dependencies.
+The earlier plan mentioned Gemini Flash / Antigravity for AI-related work. The application integration described here uses the shared OpenRouter client; development assistants are separate from runtime dependencies.
 
 ### Prerequisites
 
-Developers need Git, Node.js and npm compatible with the partner repository, the Go/Bazel toolchain, Docker for the local service dependencies, and a supported mobile test device or emulator. iOS simulator development requires macOS and Xcode; Android development requires the corresponding Android SDK and emulator setup.
+Developers need Git, Node.js and npm compatible with the partner repository, the Go/Bazel toolchain, Docker for local service dependencies, and a supported mobile device or emulator. iOS simulator development requires macOS and Xcode; Android development requires the Android SDK and emulator setup.
 
 Use the versions and platform instructions in the partner repository rather than installing arbitrary latest releases. Access to the private codebase and authorized development configuration is required.
 
 ### Local Setup
 
-1. Clone the [partner repository](https://github.com/cheapreats/ce) and check out the feature or integration revision being tested.
-2. Follow its [setup instructions](https://github.com/cheapreats/ce#readme) to install the repository and mobile dependencies and prepare service configuration.
-3. Configure the backend's database, infrastructure, and model-service settings using the partner's environment templates. Keep API keys on the server and out of committed files.
-4. Start the backend development services following the partner's local-development instructions, and check their status before launching the app.
-5. Configure the mobile app to reach that backend. From `sba-mobile/`, use the existing platform scripts:
+1. Clone the [partner repository](https://github.com/cheapreats/ce) and check out the team's integration revision for the features being tested. Use compatible backend and mobile code; the custom Transactions feature reuses the calculation implementation.
+2. Follow the partner's [local-development instructions](https://github.com/cheapreats/ce/blob/main/docs/agents/local-development.md) and [Docker-backed setup](https://github.com/cheapreats/ce/blob/main/dev/README.md). Install mobile dependencies from `sba-mobile/` with `npm ci`.
+3. Prepare the [API configuration](https://github.com/cheapreats/ce/blob/main/sf1/api/.env.example) and [mobile configuration](https://github.com/cheapreats/ce/blob/main/sba-mobile/.env.example). Set the mobile API address for the device or emulator. Keep provider keys on the server; `EXPO_PUBLIC_*` values are bundled with the app and must not contain secrets.
+4. Start the backend and its local dependencies using the documented setup, then run `make dev-status` from the partner repository root. Configure authorized model access for natural-language walkthroughs; deterministic test fixtures can exercise supported local flows without a live model.
+5. From `sba-mobile/`, build and launch the development client:
 
    ```bash
    npm run ios
@@ -145,73 +235,109 @@ Use the versions and platform instructions in the partner repository rather than
    npm run android
    ```
 
-6. Sign in with an authorized test profile, then follow the user walkthrough above using sample transactions.
+   For an already installed compatible development client, start Metro with:
 
-The platform scripts do not replace the partner's dependency, environment, or native build setup. Backend services use the repository's Go/Bazel workflow rather than treating this course repository as a standalone Go project.
+   ```bash
+   npx expo start --dev-client
+   ```
+
+6. Use the partner's [documented test-account setup](https://github.com/cheapreats/ce/blob/main/sba-mobile/e2e/README.md), prepare representative sample data, and follow the walkthroughs above. Confirm that required feature flags and client capabilities are enabled for the test build.
+
+The platform scripts do not replace dependency or native build setup. Backend services use the repository's Go/Bazel workflow. Secrets and account credentials belong in approved private configuration, not this README.
 
 ### External Dependencies and Third-Party Software
 
-The mobile app uses React Native, Expo, Styled Components, native chart/rendering components, and local storage packages. Backend services use external Go modules and the shared OpenRouter client. Frontend dependencies are tracked in package manifests and lockfiles; backend dependencies are tracked in the partner's Go module and Bazel configuration.
+The mobile app uses React Native, Expo, Styled Components, native rendering components, and local storage packages. Backend services use external Go modules and the shared OpenRouter client. Frontend dependencies are tracked in project manifests and lockfiles; backend dependencies are tracked in the Go module and Bazel configuration. Third-party dependencies remain subject to their respective licenses.
 
-Required environment variables and service credentials follow the partner repository's setup documentation. Secret values must not be added to the course documentation or source control. Third-party dependencies remain subject to their respective licenses.
+Model use differs by workflow. Calculation planning sends the user's request, clarifications, and schema instructions rather than backend-fetched financial inputs. Saved-widget questions and refinement can include the widget's authorized figures in the model request. Financial calculation results are computed by backend code; model-written explanations should still be checked against the displayed data.
 
 ### Architecture
 
-- **Mobile:** TypeScript, React Native, Expo, Styled Components, and Savi's existing UI components.
-- **Backend:** Go services built with Bazel, including RPC handlers for generation and saved-widget operations.
-- **AI integration:** The server uses the shared OpenRouter client to interpret requests and produce bounded presentation choices. Financial values come from backend queries and aggregation rather than model-generated amounts.
-- **Widget contract:** Native component definitions describe the design, query plans describe the financial data needed, and snapshots provide the values to render. Frontend and backend validation constrain supported components and bindings.
-- **Storage:** Saved native widgets support backend loading and refresh. The initial Add to Home flow also supports device-local, profile-scoped snapshots.
+- **Mobile:** Native React Native components display confirmation, preview, editing, and saved-result states. Client services validate response contracts and guard against stale responses after profile changes.
+- **Backend:** Go JSON-RPC handlers authenticate callers, validate scopes and definitions, read authorized financial data, and persist accepted changes.
+- **AI integration:** Ask Savi routes requests to bounded tools. Models interpret intent and propose structured definitions; financial authorization is enforced independently by backend code.
+- **Widget contract:** An artifact contains the native component tree, a plan describes required financial bindings, and a snapshot contains values for those bindings. The renderer accepts supported components rather than executing generated application code.
+- **Calculation contract:** A versioned plan describes approved inputs and expression operations. The Go backend evaluates it with exact rational arithmetic and explicit rounding. The mobile app checks the returned plan hash and renders typed results; it does not execute financial formulas on the device.
+- **Custom interfaces:** Transactions views extend saved-filter contracts, Wallet fields extend account preferences, and themes use validated theme tokens. Each workflow reuses the relevant native screen instead of replacing the app with generated screens.
 
-For implementation details, see the [widget architecture and user flows](https://github.com/cheapreats/ce/tree/fcf6f277ca8e46b70e556ecdf5ec0a4777d7229d/docs/ai-widgets/US-03) and the implementation PRs above. Developers should follow the partner repository's [setup instructions](https://github.com/cheapreats/ce#readme), which cover its service dependencies and mobile environment. This course repository does not contain a runnable copy of the application.
+| Stored content | Persistence and ownership |
+| --- | --- |
+| Native widgets and calculations | Private backend definitions with revision checks; refreshed data is separate from the definition. |
+| Dashboard placement | Device-local, profile-scoped preferences and recoverable initial placement. |
+| Custom Transactions views | Existing saved-filter documents with an additional validated view definition. |
+| Wallet fields | Account-level `walletFields` preferences; changing them requires ownership. |
+| Custom theme | One backend custom-theme record per authenticated Identity, shared across its profiles. Built-in theme choice is device-local. |
+| Account folders | Device-local grouping preferences; removing folders does not delete financial records. |
+
+See the [widget architecture and contracts](https://github.com/cheapreats/ce/tree/main/docs/ai-widgets/US-03), [calculation design](https://github.com/cheapreats/ce/blob/0c422e9ffd5ed25b4c554e6aac443e9fbe93430b/docs/ai-widgets/custom-financial-calculations.md), and [theme documentation](https://github.com/cheapreats/ce/blob/main/sba-mobile/theme/README.md) for implementation details.
+
+### Non-Functional Requirements
+
+| Requirement | Implementation and evidence |
+| --- | --- |
+| Authorized access | Backend handlers check profile and resource ownership independently of model output. Financial account access is rechecked when data is loaded. Handler and hermetic tests cover foreign accounts and saved definitions. |
+| Safe AI interpretation | Generated component trees and calculation plans are untrusted input. Allowlisted operations, strict fields, type checks, and complexity limits constrain execution. Malformed JSON and unsupported plans are covered by validation tests. These controls reduce prompt-injection impact; they do not guarantee that every model interpretation is correct. |
+| Financial correctness | Custom formula evaluation uses exact rational arithmetic and controlled rounding; financial inputs follow the selected currency and authorized data scope. Tests cover refunds, splits, transfers, zero denominators, missing inputs, and mixed currencies. Missing or failed data is not silently replaced with zero. |
+| Reliable persistence | Widget/calculation creation uses duplicate-save protection and revision checks; initial widget placement can be recovered separately. Tests cover repeated saves, concurrent definition edits, cancellation, Undo/Redo, and failed updates. Other configuration workflows retain their own save and Undo semantics. |
+| Bounded resource use | Calculation requests have expression limits, a 20-second deadline, and process-local rate/concurrency limits. Custom Transactions summaries reject scopes exceeding 5,000 matching rows. Security tests exercise admission and complexity bounds; these are resource controls, not latency benchmarks. |
+| Compatibility and maintainability | Versioned plans, advertised client capabilities, shared validators, and native renderers keep additions modular. Compatibility tests cover older request payloads and preservation of saved-view fields during unrelated updates. |
+| Usability and accessibility | Carousels, concise confirmation copy, explicit save states, reversible previews, accessible labels, and minimum touch targets support the workflow. Theme validation checks specified contrast pairs. Component tests and feature-specific device walkthroughs provide evidence without implying full accessibility certification. |
 
 ### Testing
 
-Run the checks relevant to the modified subsystem and finish with the partner repository's required `make presubmit` checks. Mobile testing uses the configured Jest suite; backend testing uses Bazel. Hermetic scenarios exercise RPC behavior and require the partner's local test services.
+The project includes mobile unit/component tests, Go validation and handler tests, and database-backed hermetic RPC scenarios. Together they test both normal user workflows and failure boundaries.
 
-For manual verification, check a populated account/month, an empty period, cancellation before removal, show/hide behavior, and reopening a saved widget. Verify that profile changes and sign-out do not expose another profile's local snapshots. See each feature PR for its exact validation results and limitations.
+| Area | Coverage and representative test locations |
+| --- | --- |
+| Widget creation and persistence | Confirmation, consistent previews, selection, cancellation, repeated save, and placement recovery. `widgetDesignSlice.spec.ts`, `WidgetDesignMessage.spec.tsx`, and `monthly-widget-design-rpc.hermetic.ts`. |
+| Custom calculations | Exact arithmetic, invalid operands, ownership, rate limits, plan-hash validation, revisions, and refresh. `sf1/widgettree/calculation_test.go`, `manage_ai_widgets/calculation_security_test.go`, `customCalculationService.spec.ts`, and `customCalculation-rpc.hermetic.ts`. |
+| Custom Transactions views | Apply/save/Undo, grouping, bounded queries, currency-separated summaries, saved-view compatibility, and profile-switch races. `CustomViewPreviewCard.spec.tsx`, saved-filter handler tests, and `listTransactions-custom-view-rpc.hermetic.ts`. |
+| Wallet fields and folders | Explicit confirmation, missing/inapplicable values, owner-only updates, show/hide/Undo, and no folder write before confirmation. `AccountFieldWidgetChatCard.spec.tsx`, `AccountFoldersChatCard.spec.tsx`, and `updateAccount-walletFields-rpc.hermetic.ts`. |
+| Theme customization | Theme validation, trial/Keep/Revert, account persistence, and older-client capability handling. `theme/customTheme.spec.ts`, `components/theme/accountTheme.spec.ts`, and `appTheme-rpc.hermetic.ts`. |
+| Saved-widget refinement | Scope preservation, proposal validation, stale revisions, Apply/Undo/Redo, and retry behavior. `widgetRefinementService.spec.ts`, `widgetRefinementSlice.spec.ts`, and `refineAiWidget-rpc.hermetic.ts`. |
 
-### D3 process and test evidence
+Feature PRs also record simulator walkthroughs and screenshots for preview, confirmation, saving, reopening, and reversible changes. Coverage is feature- and platform-specific. Deterministic fixtures test repeatable UI/data paths; a natural-language walkthrough additionally exercises model interpretation. Use sample data for both, and keep credentials and financial details out of published evidence.
 
-The application lives in the partner's private [Savi Finance repository](https://github.com/cheapreats/ce). Request access from the team if you cannot open the links. This course repository holds the submission documents. Savi already operated its CI runners, deployment services, and branch protections when we joined; we use that infrastructure for the widget changes.
+### Automated Testing and Review Evidence
+
+The partner's existing CI infrastructure runs automated checks for our changes. The course repository holds the submission documents; the linked implementation evidence requires access to the private partner repository.
 
 | Area | Evidence |
 | --- | --- |
-| Pull-request CI | [Required Checks](https://github.com/cheapreats/ce/blob/main/.github/workflows/required-checks.yaml) runs on pull requests, including those targeting `main`. It selects checks by changed paths and cancels superseded runs. The [mobile and Go jobs](https://github.com/cheapreats/ce/blob/main/.github/workflows/ci_pr.yaml) run Jest and Bazel tests plus mobile type checking, lint, and backend build verification. See [US-01 checks](https://github.com/cheapreats/ce/pull/6593/checks) for the actual run status. |
-| Resource policy | The partner owns the self-hosted Azure runners and their job timeouts. Some existing partner jobs have longer limits than the course's example. We do not duplicate those builds in the course organization's Actions pool. Use the targeted commands below before pushing and rerun only when there is a change to verify. |
-| Review | [US-01](https://github.com/cheapreats/ce/pull/6593) has a substantive description and partner review comments. It is an open PR, so it is not evidence of an approved merge or a production release. The partner controls the required approvals and merging to `main`. |
-| Environment and release | Use the [mobile config template](https://github.com/cheapreats/ce/blob/main/sba-mobile/.env.example), the [API config template](https://github.com/cheapreats/ce/blob/main/sf1/api/.env.example), and the [Docker-backed local setup](https://github.com/cheapreats/ce/blob/main/dev/README.md). Keep credentials in ignored local configuration or the deployment provider's secret settings. `EXPO_PUBLIC_*` values are bundled with the app; never put provider keys there. |
+| Pull-request CI | [Required Checks](https://github.com/cheapreats/ce/blob/main/.github/workflows/required-checks.yaml) selects checks by changed paths. The [mobile and Go jobs](https://github.com/cheapreats/ce/blob/main/.github/workflows/ci_pr.yaml) run Jest, Bazel, type checks, lint, and build verification. |
+| Backend integration | Hermetic scenarios in `smoke-tests/hermetic/definitions/` exercise authenticated RPCs, standalone MongoDB persistence, ownership, compatibility, and financial invariants using synthetic data. |
+| Review and regression testing | Feature PRs document behavior and test coverage. Partner feedback drives follow-up UI and interaction regressions, including confirmation copy and account selection. |
+| Infrastructure ownership | Savi manages the self-hosted runners, secrets, deployment services, and branch protections. We extend feature tests and use this infrastructure rather than claiming to have built the partner's CI platform. |
 
-From a checkout of the linked US-01 PR, run the configured Jest suite and the same mobile type check used in CI:
+From a checkout containing the documented features, run focused mobile tests:
 
 ```bash
 cd sba-mobile
 npm ci
 npm test -- --runInBand \
-  services/widgets/aiWidgetCapabilities.spec.ts \
-  services/widgets/aiWidgetService.spec.ts \
-  components/ask-savi/SupportedWidgetChatCard.spec.tsx \
-  screens/widgets/CreateAiWidgetScreen.spec.tsx \
-  screens/widgets/AiWidgetPreview.spec.tsx \
-  shared/utils/localUserData.spec.ts
-NODE_OPTIONS=--max-old-space-size=16384 node check-types.cjs
+  services/widgets/customCalculationService.spec.ts \
+  components/custom-views/CustomViewPreviewCard.spec.tsx \
+  services/widgets/widgetRefinementService.spec.ts \
+  theme/customTheme.spec.ts
 ```
 
-These suites cover supported widget types, the RPC request and response, confirmation and preview behavior, and clearing saved snapshots on sign-out. On an earlier US-01 revision (`5d1eb7181`), [mobile tests, lint, and types](https://github.com/cheapreats/ce/actions/runs/41334265916/job/124930683311), [Go tests](https://github.com/cheapreats/ce/actions/runs/41334265916/job/124930683186), and [hermetic checks](https://github.com/cheapreats/ce/actions/runs/41334265916/job/124930683309) passed in Actions. This is historical evidence for those jobs; the overall run was not green. The conflict-resolution commit `3c360f2e6` passed all 25 local presubmit checks, including 777 Bazel tests. The focused mobile run covered 44 widget and chat tests; the `WidgetsModal` rerun passed all 15 tests after the conflict resolution. Both database-backed widget scenarios passed in [Actions](https://github.com/cheapreats/ce/actions/runs/42326871984/job/128264132127); that full run still had 10 failures in MCP and trip scenarios. See the [checks for the conflict-resolution commit](https://github.com/cheapreats/ce/actions/runs/42330059717) for its separate results. From the partner repository root, the focused backend command is:
+Use the mobile package's configured lint and type checks, and run relevant backend tests through Bazel from `sf1/`, for example:
 
 ```bash
-(cd sf1 && bazel test //api/rpc/handlers/generate_supported_widget_view:generate_supported_widget_view_test --test_output=errors)
+cd sf1
+bazel test //widgettree/... //api/rpc/handlers/manage_ai_widgets/... --test_output=errors
 ```
 
-The backend tests cover authentication and account scope, confirmation before transaction queries, expense filtering, month comparisons, and rejecting unsafe widget trees. To run the database-backed test, start `./dev/dev.sh up --no-lb --no-seed` in one terminal, check `make dev-status`, then run this in another:
+After starting the documented local test services and checking `make dev-status`, run focused hermetic scenarios from the partner repository:
 
 ```bash
 cd smoke-tests/hermetic
 npm ci
-npm run test:hermetic:filter -- generateSupportedWidgetView
+npm run test:hermetic:filter -- customCalculation
+npm run test:hermetic:filter -- listTransactions-custom-view
 ```
 
-The hermetic test seeds its own transactions. It uses the local test stack and requires neither banking credentials nor a live OpenRouter key.
+Finish with `make presubmit` from the partner repository root. API/model changes also require the repository's `make hermetic` verification. Individual PRs contain revision-specific execution records; the commands above describe how to reproduce the relevant checks.
 
 ## Deployment and GitHub Workflow
 
@@ -221,38 +347,52 @@ Jira is the main task-management tool. Larger features are divided into smaller 
 
 ### Branching, Pull Requests, and Review
 
-1. Split work by use case and agree on the shared widget structures and interfaces before connecting dependent features.
-2. Develop focused changes on descriptive feature or fix branches. When work depends on another feature branch, use stacked PRs and make the dependency explicit.
-3. Include the change's purpose, relevant tests, and UI screenshots in the PR. Run the partner repository's required checks, including `make presubmit`, and the relevant mobile, backend, or hermetic tests.
-4. Review changes through GitHub, resolve comments and integration conflicts, and merge dependencies in order under the partner's repository policies.
-5. Keep course deliverable documents in this repository and implementation code in the partner repository. Record process lessons and partner feedback in the iteration review.
+1. Split work by use case and agree on shared structures and interfaces before connecting dependent features.
+2. Develop focused changes on descriptive feature or fix branches. Use stacked PRs when one feature depends on another, such as custom Transactions views reusing the calculation evaluator.
+3. Include the change's purpose, relevant tests, and UI evidence in the PR. Run required checks and the applicable mobile, backend, and hermetic tests.
+4. Review changes through GitHub, address partner feedback, and resolve integration conflicts under the partner's repository policies.
+5. Keep course deliverables in this repository and application code in the partner repository. Record technical decisions and feedback in the iteration review.
 
-Tests contributed across the widget work include mobile component/service tests, backend handler and RPC tests, and hermetic integration scenarios. Test results belong to the individual PR revisions; they do not by themselves establish that every feature has been integrated into one release.
-
-Use descriptive branch names such as `feat/<ticket-id>-<description>`, `fix/<ticket-id>-<description>`, or `docs/<description>`. Keep commits focused and PR descriptions clear about the behavior changed, dependencies, and validation. This workflow keeps reviews manageable and makes integration problems easier to identify.
+Use descriptive branch names such as `feat/<ticket-id>-<description>`, `fix/<ticket-id>-<description>`, or `docs/<description>`. Keep commits focused and PR descriptions clear about behavior, dependencies, and verification. Human review remains part of the workflow alongside automated testing.
 
 ### Deployment
 
-Savi's backend is built from `cheapreats/ce` `main` by the partner-managed Railway project using [the API Dockerfile](https://github.com/cheapreats/ce/blob/main/sf1/api/Dockerfile). The [production topology](https://github.com/cheapreats/ce/blob/main/docs/production-topology.md) documents the source branch, service-specific build settings, and ingress; the [deployment history](https://github.com/cheapreats/ce/deployments) records actual production runs. For example, GitHub recorded a successful Railway production deployment for [main commit `6dedfd676`](https://github.com/cheapreats/ce/commit/6dedfd676653d169a61253e7bdf882e93d9f6143); that deployment does not include US-01. Check a deployment's commit against the merged PR before claiming a feature is live. Use [the backend health endpoint](https://api-v2.financesavi.com/healthz) for a basic health check. The iOS EAS release workflow is [manually dispatched by the partner](https://github.com/cheapreats/ce/blob/main/.github/workflows/expo_build_ios.yaml), so a merge does not imply a new TestFlight build.
+| Environment | Access and deployment workflow |
+| --- | --- |
+| Local development | Docker-backed dependencies, Go/Bazel services, and an Expo development client. Developers configure a local API address and use authorized sample accounts. |
+| Partner development | Railway configuration declares development resources alongside production. The [automatic synchronization workflow](https://github.com/cheapreats/ce/blob/main/.railway/README.md#automatic-synchronization) manages the declared infrastructure; use the team's designated test build and compatible backend revision. |
+| Release / production | Savi's API uses the partner-managed Railway project and [API Dockerfile](https://github.com/cheapreats/ce/blob/main/sf1/api/Dockerfile). The partner controls mobile distribution through EAS and platform release tooling. |
 
-For D2, the course documents and tested application revision need to identify the same submission scope. The submission should reference a fixed D2 release snapshot so later development does not change what reviewers evaluate. Creating the release and distributing an app build are separate from this README update.
+The [production topology](https://github.com/cheapreats/ce/blob/main/docs/production-topology.md) documents services and ingress, and [deployment history](https://github.com/cheapreats/ce/deployments) identifies actual deployed revisions. Infrastructure synchronization and application releases are separate operations. The [iOS EAS workflow](https://github.com/cheapreats/ce/blob/main/.github/workflows/expo_build_ios.yaml) is manually dispatched by the partner. Use the [API health endpoint](https://api-v2.financesavi.com/healthz) for a basic availability check, followed by the relevant feature walkthrough.
+
+For handover, record the tested code revision, mobile build, backend environment, required feature flags, and sample-data setup together. Keep deployment credentials private. The same details let a reviewer reproduce the demonstration and a maintainer distinguish configuration issues from application behavior.
+
+### Maintenance
+
+- Keep backend validators, client contracts, and native renderers aligned when adding calculation operations, view capabilities, or Wallet fields.
+- Preserve existing client payloads and stored definitions when extending contracts; run compatibility and persistence tests alongside new-feature tests.
+- Recheck authorization on data refresh and clear profile-specific UI state on sign-out or profile changes.
+- Use the backend's `WIDGET_CALCULATION_DISABLED_OPERATIONS` setting to disable specified calculation operations when needed; stored definitions and history remain readable. Follow the partner's configuration procedures.
+- Diagnose local services with `make dev-status` and use the partner's [operational playbooks](https://github.com/cheapreats/ce/tree/main/docs/infra_playbooks) for service maintenance. Do not log secrets or full financial payloads.
 
 ## Coding Standards and Guidelines
 
-Follow the existing Savi codebase conventions, use descriptive names, and keep changes focused. Format Go code with `gofmt` and use the frontend's configured formatting and linting tools. Validate generated widget definitions before rendering them and document important API or configuration changes.
+Follow the existing Savi codebase conventions, use descriptive names, and keep changes focused. Format Go code with `gofmt` and use the frontend's configured formatting and linting tools. Validate generated definitions before rendering or evaluation, and document important API or configuration changes.
 
-Keep UI behavior consistent with the existing Savi components. Keep financial values backed by authorized queries, preserve supported widget contracts across the mobile/backend boundary, and add regression coverage when fixing a defect. Comments and documentation should describe the behavior implemented by the reviewed revision.
+Keep UI behavior consistent with Savi components. Keep financial values backed by authorized queries, preserve supported contracts across the mobile/backend boundary, and add regression coverage when fixing defects. Comments and documentation should describe implemented behavior.
 
 ## Deliverable Documents
 
+- [D3 individual contributions](deliverables/D3/Individual_Contributions_Deliverable3.md)
+- [D3 product evolution](deliverables/D3/product-evolution.md)
 - [D2 individual contributions](deliverables/D2/Individual_Contributions_Deliverable2.md)
 - [D2 review and retrospective](deliverables/D2/iteration-02-review.md)
 - [D1 MVP specification](deliverables/D1/mvp.md)
 - [D1 technical design](deliverables/D1/technical-design.md)
 - [D1 implementation and validation plan](deliverables/D1/implementation-and-validation-plan.md)
 
-The D1 documents record the broader MVP plan. The D2 feature table and implementation evidence above describe this iteration's work; planned sharing and other future capabilities should not be assumed available in a D2 build.
+The D1 documents record the original requirements and design. D2 and D3 documents preserve the work and decisions for those deliverables. This README describes the widget workflow and the additional Phase 2 capabilities, with implementation references for each.
 
-## D3 Improvement Highlight
+## Phase 2 Improvement Highlight
 
-The next iteration will focus on completing integration, testing the full widget lifecycle, and improving the user flow based on partner feedback. Completed D3 changes will be documented with their implementation evidence and testing instructions in the D3 deliverables.
+Phase 2 goes beyond the original widget-focused scope: users can request bounded financial calculations, save custom Transactions views, choose Wallet fields, remove account grouping, and design an app theme. These additions reuse the partner's authentication, financial data, native UI, and storage while adding validated contracts, explicit confirmation, reversible interactions, and feature-specific tests. The original widget workflow also gains clearer previews, safer editing, and conversational exploration of its figures.
