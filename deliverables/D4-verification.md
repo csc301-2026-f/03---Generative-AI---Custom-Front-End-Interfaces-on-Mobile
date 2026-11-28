@@ -4,19 +4,39 @@ This guide pairs the submitted feature revisions with their test paths and obser
 
 ## Test Version Matrix
 
-Use the same checkout for the API and mobile JavaScript bundle. A prebuilt development client also needs compatible native dependencies. Changing a branch name later does not change the pinned D4 submission commit.
+The links below open Team 3's feature PRs, where reviewers can inspect the complete implementation and discussion. Member names identify the team's feature owners; a PR may include contributions from more than its author.
 
-| Workflow | Exact D4 application commit | Client/backend and feature prerequisites |
-| --- | --- | --- |
-| Merged widgets, library, visibility, removal, theme, and confirmation improvements | [`e663f4ebbc`](https://github.com/cheapreats/ce/commit/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0), tagged `D4-team3` | Client and API from this commit; an authorized sample profile. Theme generation requires `app_theme_generation` and a compatible client. |
-| Custom calculations | [`0c422e9ffd`](https://github.com/cheapreats/ce/commit/0c422e9ffd5ed25b4c554e6aac443e9fbe93430b), PR #8185 | This feature commit's client and API, configured model access, and the confirmed financial scope. |
-| Custom Transactions views, including their calculation dependency | [`d80cc62124`](https://github.com/cheapreats/ce/commit/d80cc621249522032073366b3fda11e29dfd4a59), PR #8481 | This stacked feature commit's client and API. Do not assume it includes later commits pushed to #8185. |
-| Refinement, widget questions, month browsing, and Undo/Redo | [`c7c9f72cc5`](https://github.com/cheapreats/ce/commit/c7c9f72cc5b14eca2c1495a3084295802f2ada09), PR #6736 | This feature commit's client/API and a saved native widget owned by the active profile. |
-| Saved-plan reauthorization follow-up | [`ab67469212`](https://github.com/cheapreats/ce/commit/ab67469212c52e030b0f16f84796e79e61870fea), PR #8535 | Verify independently against this API revision and existing saved definitions. Do not treat the open follow-up as merged into the release. |
-| Wallet account fields | [`06467ef27d`](https://github.com/cheapreats/ce/commit/06467ef27d2e3ad1ba702fa0143d10874e195d9f), PR #8326 | This feature commit's client/API and an owned account with an applicable field. |
-| Remove all account folders | [`54918afa1d`](https://github.com/cheapreats/ce/commit/54918afa1d6fde76c1a46c030aceff8b1671adbd), PR #8468 | This feature commit's client/API and local account folders to review before confirmation. |
+| Workflow | Team members | Feature PR | Client/backend and feature prerequisites |
+| --- | --- | --- | --- |
+| Create AI widgets from Ask Savi | Kaiwen Yang (Kevin), Yifei Yang | [#6593 — Widget creation](https://github.com/cheapreats/ce/pull/6593) | Compatible client/API and an authorized sample profile. |
+| Compare and save widget designs; confirmation improvements | Yiting Gao (Tina) | [#6598 — Design selection](https://github.com/cheapreats/ce/pull/6598), [#8394 — Confirmation UI](https://github.com/cheapreats/ce/pull/8394), [#8460 — iOS scope actions](https://github.com/cheapreats/ce/pull/8460) | Sample account and period; category spending supports alternative previews. |
+| Reopen, refresh, and organize the widget library | Yucheng Duan (Ethan) | [#6586 — Saved widgets and library](https://github.com/cheapreats/ce/pull/6586) | A saved widget owned by the active profile. |
+| Remove Overview widgets with Undo | Ziheng Wang (Jerry) | [#6602 — Widget removal](https://github.com/cheapreats/ce/pull/6602) | A widget on Overview and its removal controls. |
+| Generate and save an app theme | Junhua Zhou | [#7727 — App theme generation](https://github.com/cheapreats/ce/pull/7727) | `app_theme_generation` enabled and a compatible client. |
+| Custom calculations | Kaiwen Yang (Kevin), Yifei Yang | [#8185 — Custom financial calculations](https://github.com/cheapreats/ce/pull/8185) | Matching feature client/API, configured model access, and confirmed financial scope. |
+| Custom Transactions views, including their calculation dependency | Yucheng Duan (Ethan) | [#8481 — Custom Transactions views](https://github.com/cheapreats/ce/pull/8481) | Matching stacked feature client/API; the submitted version includes its calculation dependency. |
+| Refinement, widget questions, month browsing, and Undo/Redo | Junhua Zhou | [#6736 — Widget refinement](https://github.com/cheapreats/ce/pull/6736) | Matching feature client/API and a saved native widget owned by the active profile. |
+| Saved-plan reauthorization follow-up | Junhua Zhou | [#8535 — Saved-plan authorization](https://github.com/cheapreats/ce/pull/8535) | Verify the follow-up API revision against existing saved definitions. |
+| Wallet account fields | Ziheng Wang (Jerry) | [#8326 — Wallet account fields](https://github.com/cheapreats/ce/pull/8326) | Matching feature client/API and an owned account with an applicable field. |
+| Remove all account folders | Ziheng Wang (Jerry) | [#8468 — Account-folder removal](https://github.com/cheapreats/ce/pull/8468) | Matching feature client/API and local account folders to review before confirmation. |
 
-The open branches conflict, so this is a set of separately pinned workflows, not a verified combined release. The calculation PR head has also advanced beyond its D4-pinned commit; passing checks on a different head cannot certify the pinned version. The video is a recorded demonstration, not a reproducible client/backend version manifest.
+### Version Notes
+
+Use the same checkout for the API and mobile JavaScript bundle. A prebuilt development client also needs compatible native dependencies. The following SHAs pin the D4 test snapshots recorded in [D4 submission](D4.md); they are version references, not links to the complete feature implementation.
+
+Each SHA identifies a full source tree, whose final commit may be a merge or a follow-up rather than the named feature's implementation. Review the feature PRs above for the team's changes; use these SHAs to reproduce the submitted version.
+
+| D4 snapshot | Pinned application revision |
+| --- | --- |
+| Release baseline containing merged widget, library, removal, theme, and confirmation work | [`D4-team3`](https://github.com/cheapreats/ce/releases/tag/D4-team3), commit [`e663f4ebbc`](https://github.com/cheapreats/ce/commit/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0) |
+| Custom calculations (#8185) | [`0c422e9ffd`](https://github.com/cheapreats/ce/commit/0c422e9ffd5ed25b4c554e6aac443e9fbe93430b) |
+| Custom Transactions views (#8481), including their calculation dependency | [`d80cc62124`](https://github.com/cheapreats/ce/commit/d80cc621249522032073366b3fda11e29dfd4a59) |
+| Refinement and Undo/Redo (#6736) | [`c7c9f72cc5`](https://github.com/cheapreats/ce/commit/c7c9f72cc5b14eca2c1495a3084295802f2ada09) |
+| Saved-plan authorization follow-up (#8535) | [`ab67469212`](https://github.com/cheapreats/ce/commit/ab67469212c52e030b0f16f84796e79e61870fea) |
+| Wallet account fields (#8326) | [`06467ef27d`](https://github.com/cheapreats/ce/commit/06467ef27d2e3ad1ba702fa0143d10874e195d9f) |
+| Account-folder removal (#8468) | [`54918afa1d`](https://github.com/cheapreats/ce/commit/54918afa1d6fde76c1a46c030aceff8b1671adbd) |
+
+The open branches conflict, so these are separately pinned workflows rather than a verified combined release. Later PR-head changes or branch renames do not replace the D4 submission snapshots. The Transactions snapshot does not automatically include subsequent calculation commits. Passing checks on a newer head do not certify an older pinned revision. The video is a recorded demonstration, not a client/backend version manifest.
 
 ### Prepare an Isolated Checkout
 
