@@ -63,8 +63,6 @@ Before sign-in, point the client at this checkout's API and verify `make dev-sta
 | Reversible change | Preview before applying; verify the workflow's documented Undo/Redo semantics. Folder Undo only lasts while its chat card remains mounted. |
 | Profile isolation | Switch profiles or sign out and ensure stale responses/local placement are not shown under another profile. |
 
-These are reproduction steps, not a claim that this documentation task executed the application. No revision-matched installable D4 client, test-account provisioning record, or development API URL is included in the course documents. Obtain those from the listed owners before external testing.
-
 ## CI Results for the Submitted Revisions
 
 The following is an evidence capture from GitHub check-run responses on **November 27, 2026 (Toronto)**. It distinguishes job success from full-suite success. No runs were dispatched or rerun to produce this table.
