@@ -370,7 +370,7 @@ Use descriptive branch names such as `feat/<ticket-id>-<description>`, `fix/<tic
 | Partner production configuration | The same workflow separately reconciles production. [D4 production sync succeeded](https://github.com/cheapreats/ce/actions/runs/46097898155/job/140833883228) at `e663f4ebbc`. Repository-backed application deployments are managed by Railway independently. |
 | Mobile distribution | The partner's [iOS EAS workflow](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0/.github/workflows/expo_build_ios.yaml) is manually dispatched. Do not count it as automatic mobile deployment or as a revision-matched D4 test build. |
 
-**Two-environment evidence boundary:** Both configuration jobs succeeded, but the [Railway configuration](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0/.railway/README.md) lists only two development services, and configuration apply does not verify application startup or health. These records alone do not prove automatic deployment of the runnable application to both dev and production. The [verification guide](deliverables/D4-verification.md#deployment-evidence) records what remains to be demonstrated: application service deployment, source revision, and a feature smoke test in each environment. No deployment or CI rerun is triggered by this documentation change.
+**Two-environment evidence boundary:** Both configuration jobs succeeded, but the [Railway configuration](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0/.railway/README.md) lists only two development services, and configuration apply does not verify application startup or health. These records alone do not prove automatic deployment of the runnable application to both dev and production. The [verification guide](deliverables/D4-verification.md#deployment-evidence) records what remains to be demonstrated: application service deployment, source revision, and a feature smoke test in each environment.
 
 The [production topology](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0/docs/production-topology.md) describes the partner services. The [API health endpoint](https://api-v2.financesavi.com/healthz) is a basic availability check, not proof that an open PR is live. The [D4 release](https://github.com/cheapreats/ce/releases/tag/D4-team3) and [D4 submission](deliverables/D4.md) identify the tagged baseline and separately pinned features.
 
@@ -417,9 +417,8 @@ The D1 documents record the original requirements and design. D2, D3 and D4 docu
 
 Phase 2 goes beyond the original widget-focused scope: users can request bounded financial calculations, save custom Transactions views, choose Wallet fields, remove account grouping, and design an app theme. These additions reuse the partner's authentication, financial data, native UI, and storage while adding validated contracts, explicit confirmation, reversible interactions, and feature-specific tests. The original widget workflow also gains clearer previews, safer editing, and conversational exploration of its figures.
 
-
 ### Demo Video
 
-<!-- DEMO_VIDEO_ATTACHMENT -->
+https://github.com/user-attachments/assets/108cd13b-0c02-4933-913a-c606b961ffe6
 
 Recorded Ask Savi walkthrough and project learnings (5 min 45 sec, with music). Feature availability is determined by the version matrix above; the recording is not an installable release or evidence that all branches are deployed together.
