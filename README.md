@@ -130,7 +130,7 @@ Calculation version 1 uses a single supported currency with two minor-unit digit
 
 The features run within the existing Savi Finance mobile application. This course repository contains documentation, not a runnable copy of the app.
 
-1. Choose a workflow in the [D4 version and verification guide](deliverables/D4-verification.md#test-version-matrix). Use its exact application commit for both the mobile client and backend; the D4 tag alone does not contain all open features.
+1. Choose a workflow and its owner from the [Team 3 feature PR table](deliverables/D4-verification.md#test-version-matrix), then use the matching [D4 version notes](deliverables/D4-verification.md#version-notes) for the mobile client and backend. PR links show the team’s implementation; SHAs identify the test snapshot. The D4 tag alone does not contain all open features.
 2. Ask the feature owner listed in [D4 submission](deliverables/D4.md) for that revision's installable test build and sample-data setup. Contact Kaiwen Yang or Yifei Yang for calculations, Ethan Duan for Transactions views, Junhua Zhou for refinement/themes, Tina Gao for design selection, and Jerry Wang for Wallet/folders. Request credentials through the team's existing private channel, not a public issue.
 3. On iOS, the partner publishes a [development-client download](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0/sba-mobile/development-client.md). This is a development shell, not proof of a D4 feature build: confirm native compatibility, connect it to Metro at the selected commit, and use the matching backend. Developers can instead follow Local Setup below.
 4. Sign in with the authorized test account, confirm the sample accounts and period with the owner, then follow the relevant walkthrough and its expected result. A theme test additionally needs `app_theme_generation` enabled.
@@ -327,7 +327,7 @@ Run tests from the feature revision that contains them. The open branches are se
 | Wallet fields D4 commit | `npm test -- --runInBand AccountFieldWidgetChatCard.spec.tsx` |
 | Account folders D4 commit | `npm test -- --runInBand AccountFoldersChatCard.spec.tsx` |
 
-See the [version matrix and observed CI results](deliverables/D4-verification.md) for exact commits, successful jobs, and unresolved checks. Author-reported local tests and a successful individual job do not establish a green full suite.
+See the [team feature PRs](deliverables/D4-verification.md#test-version-matrix), [version notes](deliverables/D4-verification.md#version-notes), and [observed CI results](deliverables/D4-verification.md#ci-results-for-the-submitted-revisions) for the implementations, exact test commits, successful jobs, and unresolved checks. Author-reported local tests and a successful individual job do not establish a green full suite.
 
 Use the mobile package's configured lint and type checks, and run relevant backend tests through Bazel from `sf1/`, for example:
 
