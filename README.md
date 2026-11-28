@@ -265,7 +265,7 @@ Model use differs by workflow. Calculation planning sends the user's request, cl
 - **AI integration:** Ask Savi routes requests to bounded tools. Models interpret intent and propose structured definitions; financial authorization is enforced independently by backend code.
 - **Widget contract:** An artifact contains the native component tree, a plan describes required financial bindings, and a snapshot contains values for those bindings. The renderer accepts supported components rather than executing generated application code.
 - **Calculation contract:** A versioned plan describes approved inputs and expression operations. The Go backend evaluates it with exact rational arithmetic and explicit rounding. The mobile app checks the returned plan hash and renders typed results; it does not execute financial formulas on the device.
-- **Custom interfaces:** Transactions views extend saved-filter contracts, Wallet fields extend account preferences, and themes use validated theme tokens. Each workflow reuses the relevant native screen instead of replacing the app with generated screens.
+- **Custom interfaces:** Transactions views extend saved-filter contracts, Wallet fields extend account preferences, account-folder removal changes device-local grouping preferences, and themes use validated theme tokens. Each workflow reuses the relevant native screen instead of replacing the app with generated screens.
 
 | Stored content | Persistence and ownership |
 | --- | --- |
@@ -324,6 +324,8 @@ Run tests from the feature revision that contains them. The open branches are se
 | Calculations D4 commit | `npm test -- --runInBand services/widgets/customCalculationService.spec.ts` |
 | Transactions D4 commit (includes calculations) | `npm test -- --runInBand services/widgets/customCalculationService.spec.ts components/custom-views/CustomViewPreviewCard.spec.tsx` |
 | Refinement D4 commit | `npm test -- --runInBand services/widgets/widgetRefinementService.spec.ts` |
+| Wallet fields D4 commit | `npm test -- --runInBand AccountFieldWidgetChatCard.spec.tsx` |
+| Account folders D4 commit | `npm test -- --runInBand AccountFoldersChatCard.spec.tsx` |
 
 See the [version matrix and observed CI results](deliverables/D4-verification.md) for exact commits, successful jobs, and unresolved checks. Author-reported local tests and a successful individual job do not establish a green full suite.
 
