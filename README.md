@@ -128,7 +128,14 @@ Calculation version 1 uses a single supported currency with two minor-unit digit
 
 ### Access the System
 
-The features run within the existing Savi Finance mobile application. Reviewers need a team-enabled test build and an authorized test account containing sample financial data. Request the build and access details from the team through the approved private channel. This course repository contains documentation, not a runnable copy of the app.
+The features run within the existing Savi Finance mobile application. This course repository contains documentation, not a runnable copy of the app.
+
+1. Choose a workflow in the [D4 version and verification guide](deliverables/D4-verification.md#test-version-matrix). Use its exact application commit for both the mobile client and backend; the D4 tag alone does not contain all open features.
+2. Ask the feature owner listed in [D4 submission](deliverables/D4.md) for that revision's installable test build and sample-data setup. Contact Kaiwen Yang or Yifei Yang for calculations, Ethan Duan for Transactions views, Junhua Zhou for refinement/themes, Tina Gao for design selection, and Jerry Wang for Wallet/folders. Request credentials through the team's existing private channel, not a public issue.
+3. On iOS, the partner publishes a [development-client download](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0/sba-mobile/development-client.md). This is a development shell, not proof of a D4 feature build: confirm native compatibility, connect it to Metro at the selected commit, and use the matching backend. Developers can instead follow Local Setup below.
+4. Sign in with the authorized test account, confirm the sample accounts and period with the owner, then follow the relevant walkthrough and its expected result. A theme test additionally needs `app_theme_generation` enabled.
+
+**Access limitation:** No revision-matched, installable D4 client or development API URL is published in these submission documents. The partner development client is not a self-contained D4 distribution. The owner must supply the build/backend pairing before an external reviewer can test without setting up development tools. The recording below provides a visual walkthrough, not a substitute for that access.
 
 ### User Walkthrough
 
@@ -309,17 +316,16 @@ The partner's existing CI infrastructure runs automated checks for our changes. 
 | Review and regression testing | Feature PRs document behavior and test coverage. Partner feedback drives follow-up UI and interaction regressions, including confirmation copy and account selection. |
 | Infrastructure ownership | Savi manages the self-hosted runners, secrets, deployment services, and branch protections. We extend feature tests and use this infrastructure rather than claiming to have built the partner's CI platform. |
 
-From a checkout containing the documented features, run focused mobile tests:
+Run tests from the feature revision that contains them. The open branches are separate; the following test files are not all present in the tagged release or in one combined checkout.
 
-```bash
-cd sba-mobile
-npm ci
-npm test -- --runInBand \
-  services/widgets/customCalculationService.spec.ts \
-  components/custom-views/CustomViewPreviewCard.spec.tsx \
-  services/widgets/widgetRefinementService.spec.ts \
-  theme/customTheme.spec.ts
-```
+| Checkout | Focused mobile test command (from `sba-mobile/`, after `npm ci`) |
+| --- | --- |
+| Tagged D4 release | `npm test -- --runInBand theme/customTheme.spec.ts` |
+| Calculations D4 commit | `npm test -- --runInBand services/widgets/customCalculationService.spec.ts` |
+| Transactions D4 commit (includes calculations) | `npm test -- --runInBand services/widgets/customCalculationService.spec.ts components/custom-views/CustomViewPreviewCard.spec.tsx` |
+| Refinement D4 commit | `npm test -- --runInBand services/widgets/widgetRefinementService.spec.ts` |
+
+See the [version matrix and observed CI results](deliverables/D4-verification.md) for exact commits, successful jobs, and unresolved checks. Author-reported local tests and a successful individual job do not establish a green full suite.
 
 Use the mobile package's configured lint and type checks, and run relevant backend tests through Bazel from `sf1/`, for example:
 
@@ -328,7 +334,7 @@ cd sf1
 bazel test //widgettree/... //api/rpc/handlers/manage_ai_widgets/... --test_output=errors
 ```
 
-After starting the documented local test services and checking `make dev-status`, run focused hermetic scenarios from the partner repository:
+For the calculations or Transactions revision, after starting the documented local test services and checking `make dev-status`, run the applicable hermetic scenario from the partner repository. The Transactions scenario requires the Transactions revision:
 
 ```bash
 cd smoke-tests/hermetic
@@ -337,7 +343,7 @@ npm run test:hermetic:filter -- customCalculation
 npm run test:hermetic:filter -- listTransactions-custom-view
 ```
 
-Finish with `make presubmit` from the partner repository root. API/model changes also require the repository's `make hermetic` verification. Individual PRs contain revision-specific execution records; the commands above describe how to reproduce the relevant checks.
+Follow the verification rules at the selected commit for required presubmit and API/model hermetic gates. Run the relevant checks from the partner repository root; these are application checks, not checks provided by this documentation repository. Individual PRs contain revision-specific execution records. The [NFR evidence map](deliverables/D4-verification.md#non-functional-requirements-evidence) links the stated requirements to their test sources and recorded results.
 
 ## Deployment and GitHub Workflow
 
@@ -357,17 +363,29 @@ Use descriptive branch names such as `feat/<ticket-id>-<description>`, `fix/<tic
 
 ### Deployment
 
-| Environment | Access and deployment workflow |
+| Environment | Automation and verified evidence |
 | --- | --- |
-| Local development | Docker-backed dependencies, Go/Bazel services, and an Expo development client. Developers configure a local API address and use authorized sample accounts. |
-| Partner development | Railway declares a development environment alongside production. On every push to `main`, the [Railway configuration workflow](https://github.com/cheapreats/ce/blob/main/.railway/README.md#automatic-synchronization) automatically plans and applies the declared configuration to development. Use the team's designated test build and compatible backend revision. |
-| Release / production | On the same `main` push, the workflow automatically applies the configuration to production, and Railway builds and deploys the repository-backed services from `main`, including the API through its [Dockerfile](https://github.com/cheapreats/ce/blob/main/sf1/api/Dockerfile). The partner controls mobile distribution through EAS and platform release tooling. |
+| Local development | Docker-backed dependencies, Go/Bazel services, and an Expo development client. Run the selected feature commit with authorized sample accounts. |
+| Partner development configuration | The [Railway workflow](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0/.github/workflows/railway-config.yaml) plans/applies the declared development configuration on a `main` push. [D4 development sync succeeded](https://github.com/cheapreats/ce/actions/runs/46097898155/job/140833883138) at `e663f4ebbc`. This proves configuration reconciliation, not a deployed development API. |
+| Partner production configuration | The same workflow separately reconciles production. [D4 production sync succeeded](https://github.com/cheapreats/ce/actions/runs/46097898155/job/140833883228) at `e663f4ebbc`. Repository-backed application deployments are managed by Railway independently. |
+| Mobile distribution | The partner's [iOS EAS workflow](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0/.github/workflows/expo_build_ios.yaml) is manually dispatched. Do not count it as automatic mobile deployment or as a revision-matched D4 test build. |
 
-Deployment is automatic once a change reaches `main`; no one deploys by hand. GitHub's [deployment history](https://github.com/cheapreats/ce/deployments) records a development and a production run for each `main` push. Our merged widget work is deployed this way; features still in open pull requests reach both environments when the partner merges them. The [production topology](https://github.com/cheapreats/ce/blob/main/docs/production-topology.md) documents services and ingress. Configuration sync and service deploys run separately, so check the deployed service's revision before claiming a feature is live. The [iOS EAS workflow](https://github.com/cheapreats/ce/blob/main/.github/workflows/expo_build_ios.yaml) is manually dispatched by the partner. Use the [API health endpoint](https://api-v2.financesavi.com/healthz) for a basic availability check, followed by the relevant feature walkthrough.
+**Two-environment evidence boundary:** Both configuration jobs succeeded, but the [Railway configuration](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0/.railway/README.md) lists only two development services, and configuration apply does not verify application startup or health. These records alone do not prove automatic deployment of the runnable application to both dev and production. The [verification guide](deliverables/D4-verification.md#deployment-evidence) records what remains to be demonstrated: application service deployment, source revision, and a feature smoke test in each environment. No deployment or CI rerun is triggered by this documentation change.
 
-For handover, record the tested code revision, mobile build, backend environment, required feature flags, and sample-data setup together. Keep deployment credentials private. The same details let a reviewer reproduce the demonstration and a maintainer distinguish configuration issues from application behavior.
+The [production topology](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0/docs/production-topology.md) describes the partner services. The [API health endpoint](https://api-v2.financesavi.com/healthz) is a basic availability check, not proof that an open PR is live. The [D4 release](https://github.com/cheapreats/ce/releases/tag/D4-team3) and [D4 submission](deliverables/D4.md) identify the tagged baseline and separately pinned features.
+
+### GitHub Actions Resource Policy
+
+- This course repository has no Actions workflows in the reviewed revision. Application checks run in the partner repository; keep their usage separate when reporting the course organization's allowance.
+- The pinned [CI workflow](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0/.github/workflows/ci_pr.yaml) uses explicit self-hosted runners, cancels superseded PR runs, and sets per-job timeouts (30–150 minutes by job). The [Required Checks workflow](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0/.github/workflows/required-checks.yaml) selects work by changed paths and has its own timeouts. These controls bound execution; self-hosting alone is not proof of compliance with the course's complete policy.
+- Configuration applies serialize per environment without cancelling an in-flight apply. Do not trigger full test/build/deployment runs just to collect screenshots or make the documentation appear green.
+- CI requests 90-day artifact retention, but the observed calculation job reports that the repository caps it to 7 days. Confirm the course's required retention and numeric usage cap against the original D3 policy; that policy text and a course billing/usage export are not included in the submission evidence. Compliance with the cap is therefore not claimed here.
+- Before handover, the team must record the applicable D3 cap and remaining allowance, retain the relevant run links, and ensure required frontend/backend jobs pass on the submitted revision. See [CI evidence and gaps](deliverables/D4-verification.md#ci-results-for-the-submitted-revisions).
 
 ### Maintenance
+
+For feature-level handover, use the contacts and pinned revisions in [D4 submission](deliverables/D4.md); partner release approval, runtime secrets, and mobile distribution remain with Savi. The [setup, diagnostics, and rollback checklist](deliverables/D4-verification.md#maintainer-handover-and-recovery) identifies configuration files, health/log checks, and the partner's reviewed rollback process. Contacts identify the original implementers, not a new long-term support agreement.
+
 
 - Keep backend validators, client contracts, and native renderers aligned when adding calculation operations, view capabilities, or Wallet fields.
 - Preserve existing client payloads and stored definitions when extending contracts; run compatibility and persistence tests alongside new-feature tests.
@@ -384,6 +402,7 @@ Keep UI behavior consistent with Savi components. Keep financial values backed b
 ## Deliverable Documents
 
 - [D4 submission: release, pull requests and owners](deliverables/D4.md)
+- [D4 testing, CI/deployment evidence, and handover](deliverables/D4-verification.md)
 - [D3 individual contributions](deliverables/D3/Individual_Contributions_Deliverable3.md)
 - [D3 product evolution](deliverables/D3/product-evolution.md)
 - [D2 individual contributions](deliverables/D2/Individual_Contributions_Deliverable2.md)
@@ -397,3 +416,10 @@ The D1 documents record the original requirements and design. D2, D3 and D4 docu
 ## Phase 2 Improvement Highlight
 
 Phase 2 goes beyond the original widget-focused scope: users can request bounded financial calculations, save custom Transactions views, choose Wallet fields, remove account grouping, and design an app theme. These additions reuse the partner's authentication, financial data, native UI, and storage while adding validated contracts, explicit confirmation, reversible interactions, and feature-specific tests. The original widget workflow also gains clearer previews, safer editing, and conversational exploration of its figures.
+
+
+### Demo Video
+
+<!-- DEMO_VIDEO_ATTACHMENT -->
+
+Recorded Ask Savi walkthrough and project learnings (5 min 45 sec, with music). Feature availability is determined by the version matrix above; the recording is not an installable release or evidence that all branches are deployed together.
