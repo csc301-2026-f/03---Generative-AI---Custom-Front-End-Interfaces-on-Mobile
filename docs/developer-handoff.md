@@ -1,6 +1,6 @@
 # Developer Handoff — Savi AI Widgets
 
-This guide explains how a new Savi contributor can run, change, test, and maintain Team 3's work. Read the [user guide](../README.md) for behavior and the [version notes](../deliverables/D5-handoff.md#version-notes) before selecting code. Application paths below are relative to **CE**, not this course repository.
+This guide explains how a new Savi contributor can run, change, test, and maintain Team 3's work. The final delivery is the combined application after Savi integrates the team's current final PRs, including the budget increment. Savi controls merge scheduling and automatically deploys merged CE changes using its existing configuration and operational process. Read the [user guide](../README.md) and [version notes](../deliverables/D5-handoff.md#version-notes). Application paths below are relative to **CE**, not this course repository.
 
 The commands and paths were checked against the source snapshots recorded on December 7, 2026. They are setup instructions, not a claim that a fresh client/API deployment or device test was performed during this documentation update. At another revision, follow that checkout's `AGENTS.md`, manifests, and service documentation.
 
@@ -22,7 +22,7 @@ Primary setup references: [CE local environment](https://github.com/cheapreats/c
 
 ### 1. Clone and select one application snapshot
 
-Run the clone/checkout commands in [version notes](../deliverables/D5-handoff.md#version-notes). That section holds the exact revisions so the README's feature evidence can continue linking to team PRs. Use one selected checkout for API and mobile. A main checkout does not include the open features.
+For pre-merge feature review, use the clone/checkout commands and captured revisions in [version notes](../deliverables/D5-handoff.md#version-notes). For continued development after delivery, use the integrated version produced by Savi's scheduled merges; its combined SHA is recorded once integration completes. Use one checkout for API and mobile. The captured pre-merge main does not yet contain the whole agreed final feature set.
 
 Read CE's root instructions and the relevant `sba-mobile/` and `sf1/` instructions. Preserve a dirty checkout before changing revisions. For a later contribution, follow CE's documented version-control tool order and create a descriptive feature/fix branch from the appropriate base.
 
@@ -129,6 +129,7 @@ Paths marked with an open PR are present in that feature snapshot; do not expect
 | Generation and saved definitions | `sf1/api/rpc/handlers/generate_supported_widget_view/`; `sf1/api/rpc/handlers/manage_ai_widgets/` | Keep authentication, scope confirmation, duplicate-save protection, and revision checks on the server. |
 | Saved-widget library/detail | `sba-mobile/screens/widgets/SavedAiWidgetScreen.tsx`; `docs/ai-widgets/US-03/` | Keep cloud definitions separate from refreshed snapshots and device-local Overview placement. Clear stale values on profile changes. |
 | Calculations (#8185) | `sf1/widgettree/calculation*`; calculation handlers under `manage_ai_widgets/`; `sba-mobile/services/widgets/customCalculationService.ts` | Update typed plan validation, evaluator, hash/response checks, renderer bindings, and security/financial tests together. The mobile service does not execute financial formulas. |
+| Budgets and forecasts (#8883) | `sf1/api/aiwidgets/budget.go`, `category_budget.go`, `spending_forecast.go`; `sba-mobile/components/ai-widgets/SavedBudgetWidgetEditor.tsx`; `sba-mobile/services/widgets/` | Preserve confirmed intent/scope, shared financial snapshots, same-ID editing, missing-limit/conversion handling, forecast evidence, and source-data retention on widget deletion. Integrate after #8185. |
 | Transactions views (#8481) | `sba-mobile/components/custom-views/`; saved-filter/list-transactions handlers and hermetic definitions | Preserve older saved-filter payloads and view definitions during unrelated updates. Test apply/save/Undo and scope/query bounds. |
 | Wallet fields (#8326) | `sf1/widgettree/fields.go`; `sba-mobile/services/widgets/accountFieldWidgetService.ts`; account-field chat/Wallet components | Update the catalog, authorized value loader, native field presentation, and tests together. Check actual catalog entries rather than the PR's older title. |
 | Personal Wallet sync (#8468) | `sba-mobile/components/agents/AccountLayoutSyncAgent.tsx`; `sba-mobile/services/accountLayoutService.ts`; `get_account_layout/` and `save_account_layout/` handlers | Preserve Identity/personal-profile isolation, revision-checked field patches, offline behavior, and current-state conflict handling. Collapsed state stays local. |
@@ -152,6 +153,7 @@ From `sba-mobile/`, after `npm ci`:
 | --- | --- |
 | Merged theme workflow | `npm test -- --runInBand theme/customTheme.spec.ts` |
 | Calculations or Transactions | `npm test -- --runInBand services/widgets/customCalculationService.spec.ts` |
+| Budgets / forecasts | `npm test -- --runInBand services/widgets/budgetWidget.spec.ts services/widgets/categoryBudget.spec.ts services/widgets/budgetInvariants.spec.ts` |
 | Transactions | `npm test -- --runInBand components/custom-views/CustomViewPreviewCard.spec.tsx` |
 | Wallet fields | `npm test -- --runInBand AccountFieldWidgetChatCard.spec.tsx WalletFieldPreview.spec.tsx` |
 | Wallet layout sync | `npm test -- --runInBand AccountLayoutSyncAgent.spec.tsx accountLayoutSync.spec.ts` |
@@ -191,7 +193,7 @@ npm ci
 npm run test:hermetic:filter -- customCalculation
 ```
 
-Choose definitions available in the selected snapshot: `monthly-widget-design`, `customCalculation`, `listTransactions-custom-view`, `generateAccountFieldWidget`, `updateAccount-walletFields`, `accountLayout`, `refineAiWidget`, or `appTheme`. Read their files under `smoke-tests/hermetic/definitions/` for exact names and expectations. Direct npm invocations require the exported stack environment; this is especially important with shifted ports. From the CE root, `make domain-test METHOD=<methodName>` is the supported domain runner.
+Choose definitions available in the selected snapshot: `monthly-widget-design`, `monthly-budget-widget`, `category-budget-widget`, `next-month-spending-forecast`, `confirmAskSaviBudgetEdit`, `customCalculation`, `listTransactions-custom-view`, `generateAccountFieldWidget`, `updateAccount-walletFields`, `accountLayout`, `refineAiWidget`, or `appTheme`. Read their files under `smoke-tests/hermetic/definitions/` for exact names and expectations. Direct npm invocations require the exported stack environment; this is especially important with shifted ports. From the CE root, `make domain-test METHOD=<methodName>` is the supported domain runner.
 
 The tests cover structured requests. Also perform a natural-language walkthrough with authorized model access to verify routing, clarification, and the native card. Use an authorized test account, check stored state after save/reopen, and exercise at least cancellation, one failure/retry, and an empty-data case. Wallet sync additionally needs a second session/client and an offline/concurrent-save check. Record platform, mode, app/API revision, dataset, and result. Do not infer Android coverage from an iOS capture or vice versa.
 
@@ -204,7 +206,7 @@ gh pr checks 8185 --repo cheapreats/ce
 gh run list --repo cheapreats/ce --branch feat/phase2-widget-cash-flow --limit 5
 ```
 
-Use the selected PR/branch rather than blindly reusing this example. A successful individual job, an author-reported local test, and a complete required-check pass are different evidence. Read failed logs before rerunning; do not dispatch full suites or deployments simply to collect screenshots. Existing D4 results retain their original date and revisions in the [D4 verification record](../deliverables/D4-verification.md).
+Use the selected PR/branch rather than blindly reusing this example. A successful individual job, an author-reported local test, and a complete required-check pass are different evidence. Read failed logs before rerunning; do not dispatch full suites or deployments simply to collect screenshots. Current functional reports and captured PR-head CI results are summarized in [Final Delivery Validation](../README.md#final-delivery-validation), with the integrated result recorded after Savi merges the final set. Existing D4 results retain their original date and revisions in the [D4 verification record](../deliverables/D4-verification.md).
 
 ## Configuration and release management
 
@@ -225,9 +227,9 @@ Use the selected PR/branch rather than blindly reusing this example. A successfu
 
 Change flags through the configuration/feature-flag mechanism documented in that checkout. Confirm the target profile/environment and effective value; do not invent an admin UI or silently enable an experimental feature for production users. Client capabilities and account entitlements are additional gates, not interchangeable with flags.
 
-For a release: integrate dependencies in the [recorded order](../deliverables/D5-handoff.md#integration-and-release-work), get required reviews/checks, identify a tested source revision, and verify the resulting API deployment. An authorized Savi maintainer handles EAS/Apple/Google signing and distribution. Test the installed artifact against its intended backend, including authentication and one saved workflow. Record the build link/version, native runtime, API revision/environment, flags, and date in the handoff record.
+Savi's existing staff manage merge/release scheduling, configuration, automatic CE deployment after merge, and mobile distribution. The delivery scope is already the current final PR set in the [recorded dependency order](../deliverables/D5-handoff.md#integration-and-release-work). After integration, retain the resulting commit, CI result, and deployed smoke-test outcome in [Final Delivery Validation](../README.md#final-delivery-validation). The local setup above equips future contributors; it does not require Savi to establish a new production configuration or deployment workflow.
 
-Railway configuration sync, application deployment, and EAS builds are separate. A merged PR or healthy `/healthz` response cannot establish that an open feature is live or that a mobile build contains its renderer.
+Within that established process, runtime deployment, configuration synchronization, and native app distribution have their own records. Check the deployed revision and compatible client when verifying a workflow; use Savi's existing configuration rather than creating a parallel deployment setup.
 
 ## Diagnosis and recovery
 
