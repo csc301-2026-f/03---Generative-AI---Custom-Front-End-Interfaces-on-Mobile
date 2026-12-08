@@ -2,7 +2,7 @@
 
 This guide explains how a new Savi contributor can run, change, test, and maintain Team 3's work. The final delivery is the combined application after Savi integrates the team's current final PRs, including the budget increment. Savi controls merge scheduling and automatically deploys merged CE changes using its existing configuration and operational process. Read the [user guide](../README.md) and [version notes](../deliverables/D5-handoff.md#version-notes). Application paths below are relative to **CE**, not this course repository.
 
-The commands and paths were checked against the source snapshots recorded on December 7, 2026. They are setup instructions, not a claim that a fresh client/API deployment or device test was performed during this documentation update. At another revision, follow that checkout's `AGENTS.md`, manifests, and service documentation.
+The setup commands and paths were checked against the recorded source snapshots. The team-selected combined `demo/all-unmerged` snapshot also has [actual CI and hermetic results](../README.md#final-delivery-validation), recorded on December 7, 2026. A new manual device walkthrough or production deployment was not performed. At another revision, follow that checkout's `AGENTS.md`, manifests, and service documentation.
 
 ## Access and prerequisites
 
@@ -22,7 +22,7 @@ Primary setup references: [CE local environment](https://github.com/cheapreats/c
 
 ### 1. Clone and select one application snapshot
 
-For pre-merge feature review, use the clone/checkout commands and captured revisions in [version notes](../deliverables/D5-handoff.md#version-notes). For continued development after delivery, use the integrated version produced by Savi's scheduled merges; its combined SHA is recorded once integration completes. Use one checkout for API and mobile. The captured pre-merge main does not yet contain the whole agreed final feature set.
+For combined D5 verification, use the pinned `demo/all-unmerged` snapshot in the [version notes](../deliverables/D5-handoff.md#version-notes). For isolated pre-merge feature review, use the individual captured PR revisions there. For continued development after delivery, use the integrated version produced by Savi's scheduled merges; its official main SHA is recorded once integration completes. Use one checkout for API and mobile. The captured pre-merge main does not yet contain the whole agreed final feature set.
 
 Read CE's root instructions and the relevant `sba-mobile/` and `sf1/` instructions. Preserve a dirty checkout before changing revisions. For a later contribution, follow CE's documented version-control tool order and create a descriptive feature/fix branch from the appropriate base.
 
@@ -206,7 +206,7 @@ gh pr checks 8185 --repo cheapreats/ce
 gh run list --repo cheapreats/ce --branch feat/phase2-widget-cash-flow --limit 5
 ```
 
-Use the selected PR/branch rather than blindly reusing this example. A successful individual job, an author-reported local test, and a complete required-check pass are different evidence. Read failed logs before rerunning; do not dispatch full suites or deployments simply to collect screenshots. Current functional reports and captured PR-head CI results are summarized in [Final Delivery Validation](../README.md#final-delivery-validation), with the integrated result recorded after Savi merges the final set. Existing D4 results retain their original date and revisions in the [D4 verification record](../deliverables/D4-verification.md).
+Use the selected PR/branch rather than blindly reusing this example. A successful individual job, an author-reported local test, and a complete required-check pass are different evidence. Read failed logs before rerunning; do not dispatch full suites or deployments simply to collect screenshots. Current functional reports and captured PR-head CI results are summarized in [Final Delivery Validation](../README.md#final-delivery-validation), including the selected integrated demo snapshot; Savi's eventual main deployment retains its own revision. Existing D4 results retain their original date and revisions in the [D4 verification record](../deliverables/D4-verification.md).
 
 ## Configuration and release management
 
@@ -227,7 +227,7 @@ Use the selected PR/branch rather than blindly reusing this example. A successfu
 
 Change flags through the configuration/feature-flag mechanism documented in that checkout. Confirm the target profile/environment and effective value; do not invent an admin UI or silently enable an experimental feature for production users. Client capabilities and account entitlements are additional gates, not interchangeable with flags.
 
-Savi's existing staff manage merge/release scheduling, configuration, automatic CE deployment after merge, and mobile distribution. The delivery scope is already the current final PR set in the [recorded dependency order](../deliverables/D5-handoff.md#integration-and-release-work). After integration, retain the resulting commit, CI result, and deployed smoke-test outcome in [Final Delivery Validation](../README.md#final-delivery-validation). The local setup above equips future contributors; it does not require Savi to establish a new production configuration or deployment workflow.
+Savi's existing staff manage merge/release scheduling, configuration, automatic CE deployment after merge, and mobile distribution. The delivery scope is already the current final PR set in the [recorded dependency order](../deliverables/D5-handoff.md#integration-and-release-work). The designated integrated demo commit already has [Final Delivery Validation](../README.md#final-delivery-validation). Use its recorded type/lint and backend/RPC diagnostics when continuing development; record a new result when fixes change the snapshot. Retain the eventual main merge/deployment revision and runtime smoke-test result within Savi's normal release process. The local setup above equips future contributors; it does not require Savi to establish a new production configuration or deployment workflow.
 
 Within that established process, runtime deployment, configuration synchronization, and native app distribution have their own records. Check the deployed revision and compatible client when verifying a workflow; use Savi's existing configuration rather than creating a parallel deployment setup.
 

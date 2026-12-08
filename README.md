@@ -32,7 +32,7 @@ The final D5 delivery is the combined Savi application containing the already-me
 
 Savi automatically deploys merged CE changes through its existing deployment process. Savi's staff already manage the environments, credentials, feature rollout, and application distribution. These responsibilities remain within Savi's established operation. Future contributors can use the [developer guide](docs/developer-handoff.md) for local setup and maintenance.
 
-The tables distinguish the agreed final functionality from its current integration status. A combined post-merge commit will be recorded once Savi completes the scheduled merges. [Final-delivery validation](#final-delivery-validation) records existing test evidence and the status of combined verification.
+The tables distinguish the agreed final functionality from its current integration status. The team-designated [demo/all-unmerged](https://github.com/cheapreats/ce/tree/demo/all-unmerged) branch provides the combined snapshot for [final-delivery validation](#final-delivery-validation) while Savi schedules the official merges. The tested snapshot includes the final PR submissions and integration-specific conflict resolutions; it has its own pinned revision.
 
 ## Key Features
 
@@ -180,7 +180,7 @@ Before following a walkthrough:
 4. Confirm accounts, currency, timezone, and the dates containing sample transactions. Theme generation needs `app_theme_generation`; personal Wallet sync needs `wallet_layout_sync`; chat folder changes additionally need `ask_savi_folder_changes` and a compatible card renderer.
 5. Follow the relevant walkthrough and compare its expected result. If a feature is missing, consult [recovery](#recovery-and-data-management) before changing data or retrying a save.
 
-Delivery uses Savi's existing application, environment configuration, and automatic deployment after merge. Before integration, the feature snapshots support development/review. After Savi completes the scheduled merges, record the integrated revision and its validation result below. Deployment and configuration remain with Savi's existing maintainers.
+Delivery uses Savi's existing application, environment configuration, and automatic deployment after merge. Before integration, the feature snapshots support development/review. The team-designated integrated demo snapshot and its actual validation results are recorded below; Savi's eventual deployment will identify its own merged revision. Deployment and configuration remain with Savi's existing maintainers.
 
 ### User Walkthrough
 
@@ -271,6 +271,16 @@ On the enabled personal Wallet sync/folder snapshot:
 4. Try the theme again and choose **Keep**. Use theme settings to select or remove the saved theme.
 
 **Expected result:** Trying a theme is temporary; keeping it saves the account's custom theme. A failed save leaves the trial available rather than claiming success.
+
+### Product Polish and Robustness
+
+| Rubric focus | Concrete user-facing behavior | Implementation reference |
+| --- | --- | --- |
+| User experience | Confirm scope and compare previews before saving; search/filter the widget library; use explicit Save/Cancel, Apply/Discard, and Try/Keep/Revert choices. Feedback distinguishes a temporary preview from a saved change. | [Design/confirmation #6598](https://github.com/cheapreats/ce/pull/6598), [#8394](https://github.com/cheapreats/ce/pull/8394), [library #6586](https://github.com/cheapreats/ce/pull/6586), [themes #7727](https://github.com/cheapreats/ce/pull/7727) |
+| Responsiveness | Reopening a saved native widget refreshes its values without another AI generation. Transactions summary cards keep a stable loading/result height and reuse cached nearby results. Loading, empty, and failed states remain distinct. | [Saved-widget refresh #6586](https://github.com/cheapreats/ce/pull/6586), [Transactions #8481](https://github.com/cheapreats/ce/pull/8481) |
+| Error handling and robustness | Offer operation-specific retry; preserve a cloud-saved widget if initial dashboard placement fails; reject stale revision writes and unauthorized scopes; clear stale profile data; offer Undo only where the current state permits it. | [Save/recovery #6598](https://github.com/cheapreats/ce/pull/6598), [refinement #6736](https://github.com/cheapreats/ce/pull/6736), [Wallet sync #8468](https://github.com/cheapreats/ce/pull/8468), [folder changes #9046](https://github.com/cheapreats/ce/pull/9046) |
+
+These are the implemented interactions to demonstrate in the final user flow. The validation section records what was actually executed; it supplies no measured response-time benchmark. The recovery table below explains what a user should do when a request, save, refresh, or synchronization fails.
 
 ### Recovery and Data Management
 
@@ -384,7 +394,29 @@ Feature PRs also record simulator walkthroughs and screenshots for preview, conf
 
 ### Final Delivery Validation
 
-**Evidence captured December 7, 2026 (Toronto).** The final delivery is the combined version after Savi merges the team PRs. Existing evidence below comes from their validation records and read-only GitHub check responses. Functional results are author-reported at the revisions identified inside each PR; carried-forward or earlier results are labeled as such. The CI column describes the captured current heads in the [version notes](deliverables/D5-handoff.md#version-notes). No new application test run was performed for this documentation update.
+The team-selected **`demo/all-unmerged` integrated snapshot** is the target for combined verification. Its exact revision is pinned in the [version notes](deliverables/D5-handoff.md#version-notes). On December 7, 2026 (Toronto), two existing self-hosted workflows were dispatched against that same commit: [CI Main](https://github.com/cheapreats/ce/actions/runs/47942168699) and [Hermetic Tests](https://github.com/cheapreats/ce/actions/runs/47942174272). These are validation runs; no production deployment was triggered.
+
+#### Integrated snapshot results
+
+| Check | Actual result | Evidence / interpretation |
+| --- | --- | --- |
+| Included final PR submissions | Passed: 10/10 captured PR heads are ancestors of this snapshot. | Covers calculations, budgets, Transactions, refinement, authorization, Wallet fields/sync/folders, and the supporting test follow-up. |
+| RPC access catalog | Passed: 558 security declarations verified. | Local `node scripts/access-catalog/generate.mjs --check` on the integrated checkout. |
+| Mobile TypeScript | Failed: checker reports 15 new diagnostics against its baseline. | [TypeScript job](https://github.com/cheapreats/ce/actions/runs/47942168699/job/147058915006); includes the `ACCOUNT_FIELDS` presentation mapping, account-field catalog typing, navigation/test mocks, and folder/sync types. |
+| Mobile lint | Failed: 4 errors; 4,340 warnings reported. | [Mobile validation job](https://github.com/cheapreats/ce/actions/runs/47942168699/job/147058914951); import ordering, hook dependencies, and the `BudgetEditService.ts` filename. |
+| Mobile Jest and receipt-date regression | Not run: both steps were skipped after lint failed. | A completed validation job is not a Jest pass; feature-level results below remain separate evidence. |
+| Backend build | Passed | [Bazel build/test job](https://github.com/cheapreats/ce/actions/runs/47942168699/job/147058914779). |
+| Backend tests | Failed | 1,056/1,060 Bazel test targets passed; 4 failed. Later Lobby checks were skipped. See the diagnostic notes for all four failures. |
+| RPC API / batch-worker build | Passed | [Integration service build](https://github.com/cheapreats/ce/actions/runs/47942174272/job/147059720122) on the same pinned source. |
+| Standalone MongoDB checks | OAuth: Passed; split lifecycle regressions: Passed; ledger pipelines: Failed | [OAuth, split-lifecycle, and ledger checks](https://github.com/cheapreats/ce/actions/runs/47942174272/job/147059720122) use isolated test state. |
+| RPC hermetic integration | Not run | [Isolated API/MongoDB/Redis integration job](https://github.com/cheapreats/ce/actions/runs/47942174272/job/147059720122); Full suite skipped after the ledger preflight failed: 12/13 Bazel targets passed, with two calculation-details assertions failing in the remaining target. |
+| Normal-app device walkthrough | Not rerun during this check. | The branch author records an earlier API build and Android app launch; the D5 video will be uploaded separately. |
+
+**Overall: the integrated snapshot is not a passing release check.** The observed mobile type/lint failures remain, and skipped tests are explicitly unverified. Use the [diagnostic notes](deliverables/D5-handoff.md#integrated-snapshot-diagnostics) and linked jobs for the next fixes. These results certify only what ran at the pinned demo snapshot; Savi's eventual main merges and deployment have their own revision.
+
+#### Earlier feature-level evidence
+
+The table below retains the December 7 pre-integration capture. Functional results are author-reported at the revisions identified inside each PR; carried-forward or earlier results are labeled. Its CI column describes those individual PR heads, rather than the integrated snapshot tested above.
 
 | Delivery area | Recorded functional validation | CI observed at the captured PR head |
 | --- | --- | --- |
@@ -400,9 +432,7 @@ Feature PRs also record simulator walkthroughs and screenshots for preview, conf
 | Confirmed folder changes [#9046](https://github.com/cheapreats/ce/pull/9046#verification) | December 6 Android captures show remove-one/remove-all and successful layout saves. Earlier manual Undo is reported; Light Mode and a fresh local automated run were not recorded. | Only a [successful secrets preflight](https://github.com/cheapreats/ce/actions/runs/47754183828/job/146413683071) was returned; application tests are not established by it. |
 | Supporting hosted-MCP/trip tests [#7732](https://github.com/cheapreats/ce/pull/7732#verification) | PR reports an earlier hermetic run with 406/407 passing and one investment-performance assertion failure. | No check runs returned for the captured head; the older run is reported evidence, not a newly observed pass. |
 
-**Combined post-merge result: pending Savi's scheduled merges.** Once the final PR set is integrated and deployed by Savi, record the combined commit, CI run, test date/platform, and end-to-end result for generate → confirm → save → reopen/refresh, plus budgets, Transactions, refinement/Undo, Wallet changes, and themes. Include cancellation, empty-data, profile-isolation, and recovery cases. Until that run exists, individual PR tests establish only their recorded scope; the combined application is not marked as passed.
-
-Failures and skipped jobs above are retained as observed results. They do not change the team's agreed delivery scope or assert why Savi has scheduled a merge later. Read the linked diagnostics and update the recorded result when a newer check or integrated run completes. [Developer verification commands](docs/developer-handoff.md#testing-and-verification) explain how to reproduce the relevant checks.
+The combined run above supersedes the earlier “awaiting combined verification” status. Individual historical passes do not override a failing integrated check. Follow the [developer commands](docs/developer-handoff.md#testing-and-verification) when verifying a fix, and record the tested revision with its result.
 
 ### Automated Testing and Review Evidence
 
@@ -455,7 +485,7 @@ Savi automatically deploys merged CE changes through its existing pipeline and c
 | Mobile distribution | Savi manages distribution of the existing app, including the [iOS EAS workflow](https://github.com/cheapreats/ce/blob/main/.github/workflows/expo_build_ios.yaml), native runtime compatibility, and store/internal builds. Development clients use Metro during local development. |
 | Recovery | Follow the partner's deployment history and [recovery procedure](docs/developer-handoff.md#diagnosis-and-recovery). Restore a compatible client/API pairing and check stored-definition compatibility before re-enabling a feature. |
 
-The [production topology](https://github.com/cheapreats/ce/blob/main/docs/production-topology.md) identifies service responsibilities. The [production API health endpoint](https://api-v2.financesavi.com/healthz) checks availability, not the rollout of open PRs. The final merged revision and its runtime validation will be added to [Final Delivery Validation](#final-delivery-validation) after Savi completes the scheduled integration.
+The [production topology](https://github.com/cheapreats/ce/blob/main/docs/production-topology.md) identifies service responsibilities. The [production API health endpoint](https://api-v2.financesavi.com/healthz) checks availability, not the rollout of open PRs. The current combined snapshot has been checked in [Final Delivery Validation](#final-delivery-validation). Savi continues to own official merge/deployment scheduling and runtime health verification.
 
 The successful D4 development/production configuration jobs and their limits remain in the [D4 deployment evidence](deliverables/D4-verification.md#deployment-evidence). They are retained as history, separate from current release verification.
 
