@@ -579,8 +579,6 @@ Phase 2 goes beyond the original widget-focused scope: users can request bounded
 
 ### Demo Video
 
-**D5 demonstration:** the team will upload the final link later. The D4 recording below is retained in the meantime.
+**D5 demonstration:**
 
-https://github.com/user-attachments/assets/108cd13b-0c02-4933-913a-c606b961ffe6
-
-D4 recorded Ask Savi walkthrough and project learnings (5 min 45 sec, with music), retained for context. It demonstrates the version recorded at that time. For the latest folder/sync behavior, use the current PR walkthroughs and this guide; the video does not demonstrate a combined D5 release. When the D5 recording is uploaded, update this section with the final link and the demonstrated version.
+[https://github.com/user-attachments/assets/108cd13b-0c02-4933-913a-c606b961ffe6](https://youtu.be/JU8tk9TElgU)
