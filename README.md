@@ -73,11 +73,26 @@ The [D2 review](deliverables/D2/iteration-02-review.md) and [D3 product evolutio
 
 The user submits a request through Ask Savi and confirms the account, month, and timezone. The backend retrieves authorized financial data and returns a supported view. AI interprets the request; financial amounts come from backend queries and calculations. Unsupported or ambiguous requests are rejected or clarified before creating a saved widget.
 
-#### Preview and choose a design
+#### Preview, customize, and save a financial view
 
-**User story:** As a Savi user, I want to compare presentations before saving a widget so I can choose one that is easy to understand.
+**User story:** As a Savi user, I want to inspect and adjust a financial view before saving it so the widget matches what I want to understand.
 
-Category spending offers Bar, Donut, and Line through a carousel. Bar and Donut compare categories; Line shows daily spending for the same account, month, and total. Monthly total, expense trend, comparison, and transaction list each provide one preselected preview. Account, month, timezone, and independent transfer/excluded-transaction filters can be edited before saving. Cancelling saves nothing; retrying a save does not create another widget.
+The preview-and-save flow supports five financial views:
+
+- **Expenses by category:** compare Bar, Donut, and daily Line presentations through a carousel. They use the same account, month, and total; Bar/Donut show categories, while Line shows daily spending.
+- **Monthly expense total:** review the selected month's total spending.
+- **Expense trend:** inspect daily spending across the selected month.
+- **Expense comparison:** compare the selected month with the previous calendar month, distinguishing zero spending from unavailable data.
+- **Transaction list:** review the transactions included in the confirmed scope.
+
+Users can customize and inspect the result before saving:
+
+- **Edit scope:** change the account, month, or timezone and update the preview. Comparison previews also support moving to earlier or later months before saving.
+- **Control included transactions:** supported expense views provide independent **Include transfers** and **Include excluded transactions** switches. Transfers count outgoing amounts only; an outgoing transfer marked as excluded requires both switches enabled.
+- **Use guided pickers:** select a month from a grid, search accounts when five or more are available, and search timezones or use the device timezone.
+- **Inspect a design:** expand its preview and switch between the chart and underlying values without saving or changing the selected design.
+- **Save or cancel:** save one private widget and add it to Overview, or cancel without creating a widget. Retrying a save does not create duplicates.
+- **Open the saved result:** after successful saving and placement, **View widget** opens the saved widget directly. If dashboard placement fails after cloud saving succeeds, the saved definition remains available and placement can be retried.
 
 #### Save, reopen, and refresh
 
@@ -290,6 +305,7 @@ On the enabled personal Wallet sync/folder snapshot:
 | User experience | Confirm scope and compare previews before saving; narrow the library with combined criteria, contextual counts, and stable sorting; use explicit Save/Cancel, Apply/Discard, and Try/Keep/Revert choices. Feedback distinguishes a temporary preview from a saved change. | [Design/confirmation #6598](https://github.com/cheapreats/ce/pull/6598), [#8394](https://github.com/cheapreats/ce/pull/8394), [library #6586](https://github.com/cheapreats/ce/pull/6586), [library discovery #9084](https://github.com/cheapreats/ce/pull/9084), [themes #7727](https://github.com/cheapreats/ce/pull/7727) |
 | Responsiveness | Reopening a saved native widget refreshes its values without another AI generation. Library filtering/sorting uses already-loaded entries without another API/AI call. Transactions summary cards keep a stable loading/result height and reuse cached nearby results. Loading, empty, and failed states remain distinct. | [Saved-widget refresh #6586](https://github.com/cheapreats/ce/pull/6586), [Transactions #8481](https://github.com/cheapreats/ce/pull/8481) |
 | Error handling and robustness | Offer operation-specific retry; preserve a cloud-saved widget if initial dashboard placement fails; reject stale revision writes and unauthorized scopes; clear stale profile data; offer Undo only where the current state permits it. | [Save/recovery #6598](https://github.com/cheapreats/ce/pull/6598), [refinement #6736](https://github.com/cheapreats/ce/pull/6736), [Wallet sync #8468](https://github.com/cheapreats/ce/pull/8468), [folder changes #9046](https://github.com/cheapreats/ce/pull/9046) |
+| Widget setup and preview usability | Searchable account selection, a month grid, searchable timezones with a device shortcut, compact sheets, and keyboard-aware actions simplify setup. Expanded chart/value previews let users inspect a design before saving. | [Widget setup and preview implementation](https://github.com/cheapreats/ce/tree/c696e736990f21e0481494a87b1b3a1138e2ccb8/sba-mobile/components/ask-savi/scope-editor) |
 
 These are the implemented interactions to demonstrate in the final user flow. The validation section records what was actually executed; it supplies no measured response-time benchmark. The recovery table below explains what a user should do when a request, save, refresh, or synchronization fails.
 
