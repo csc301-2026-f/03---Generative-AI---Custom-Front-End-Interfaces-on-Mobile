@@ -582,3 +582,9 @@ Phase 2 goes beyond the original widget-focused scope: users can request bounded
 **D5 demonstration:**
 
 [https://github.com/user-attachments/assets/108cd13b-0c02-4933-913a-c606b961ffe6](https://youtu.be/JU8tk9TElgU)
+
+## Partner Handoff Email
+
+Team 3 sent the handoff email to Ralph Maamari on **December 8, 2026**. It includes the user guide, developer setup, maintainer handoff, demo video, remaining PR dependencies, and Savi's existing access and deployment arrangements.
+
+![Team 3 handoff email to Ralph Maamari, December 8, 2026](deliverables/D5/images/partner-handoff-email-2026-12-08.png)
