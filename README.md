@@ -1,5 +1,11 @@
 # Savi AI Widgets — 404 Team Name Not Found
 
+This is the user and partner guide for Team 3's contribution to Savi Finance. The D5 handoff refresh was checked against CE on **December 7, 2026 (Toronto)**.
+
+- **Use the application:** [access and sign-in](#access-the-system), [walkthroughs](#user-walkthrough), [recovery and data management](#recovery-and-data-management).
+- **Develop and maintain it:** [developer handoff](docs/developer-handoff.md), including setup, code locations, tests, configuration, and recovery.
+- **Choose a reproducible version:** [current implementation status and version notes](deliverables/D5-handoff.md). [D4 evidence](deliverables/D4-verification.md) remains a historical record.
+
 ## Partner Intro
 
 - **Partner organization:** Savi Finance
@@ -16,35 +22,47 @@ Savi AI Widgets lets users describe the financial information they want to see, 
 
 Fixed dashboards do not suit every user's needs. Our original scope focuses on creating, saving, refining, and reusing financial widgets without manually building reports. The intended users are individuals and households who want to understand their finances through views suited to their needs.
 
-**Phase 2 extends the project beyond the original MVP scope.** We added bounded custom financial calculations, custom Transactions views, Wallet account-field customization, account-folder actions, and app-theme generation. These additions let users personalize more of the app through Ask Savi. Conversations about a saved widget's figures and month-by-month browsing also extend the original widget workflow. Refinement, Undo, persistence, and authorization remain part of the original requirements rather than being counted again as new Phase 2 features.
+**Phase 2 extends the project beyond the original MVP scope.** Our implementations cover bounded custom financial calculations, budget progress and spending forecasts, custom Transactions views, Wallet account-field customization, Wallet layout synchronization and folder actions, and app-theme generation. The final delivery includes the latest team PRs after Savi integrates them; the tables below record their current merge status. These additions let users personalize more of the app through Ask Savi. Conversations about a saved widget's figures and month-by-month browsing also extend the original widget workflow. Refinement, Undo, persistence, and authorization remain part of the original requirements rather than being counted again as new Phase 2 features.
 
 This repository contains Team 3's CSC301 deliverable documents. Application code lives in the partner's private [Savi Finance codebase](https://github.com/cheapreats/ce). Our scope is these AI-assisted customization workflows; Savi's existing banking integrations, ledger, authentication, and deployment infrastructure are provided by the partner.
+
+## D5 Delivery Scope
+
+The final D5 delivery is the combined Savi application containing the already-merged widget/theme work and **all of Team 3's current final PRs**, listed in the [delivery version notes](deliverables/D5-handoff.md#version-notes). The team has confirmed this scope. Open PRs remain in scope and are awaiting Savi's internal merge scheduling.
+
+Savi automatically deploys merged CE changes through its existing deployment process. Savi's staff already manage the environments, credentials, feature rollout, and application distribution. These responsibilities remain within Savi's established operation. Future contributors can use the [developer guide](docs/developer-handoff.md) for local setup and maintenance.
+
+The tables distinguish the agreed final functionality from its current integration status. The team-designated [demo/all-unmerged](https://github.com/cheapreats/ce/tree/demo/all-unmerged) branch provides the combined snapshot for [final-delivery validation](#final-delivery-validation) while Savi schedules the official merges. The tested snapshot includes the final PR submissions and integration-specific conflict resolutions; it has its own pinned revision.
 
 ## Key Features
 
 ### Original Widget Workflow
 
-| Use case | User-facing behavior | Implementation evidence |
-| --- | --- | --- |
-| Generate a supported financial view | Describe a view in Ask Savi, confirm its scope, and preview category spending, monthly expense total, expense trend, expense comparison, or a transaction list. | [PR #6593](https://github.com/cheapreats/ce/pull/6593) |
-| Compare and save designs | Browse Bar, Donut, and daily Line previews for category spending; other supported views provide one preview. Edit scope before saving one private definition and adding it to Overview. | [PR #6598](https://github.com/cheapreats/ce/pull/6598), [confirmation UI improvements](https://github.com/cheapreats/ce/pull/8394) |
-| Reopen and refresh saved widgets | Load the saved definition without regenerating its design, then refresh authorized financial data. | [PR #6586](https://github.com/cheapreats/ce/pull/6586) |
-| Manage widget visibility | Browse the widget library and show or hide entries on Overview without deleting the saved widget. | [US-03 documentation](https://github.com/cheapreats/ce/tree/main/docs/ai-widgets/US-03) |
-| Refine a saved widget | Request a supported presentation change, compare Before/After, and explicitly Apply or Discard. Undo/Redo navigates accepted design revisions. | [PR #6736](https://github.com/cheapreats/ce/pull/6736) |
-| Remove an unwanted widget | Remove a widget from the library and dashboard with confirmation, cancellation, and undo support. Imported copies remain independent. | [PR #6602](https://github.com/cheapreats/ce/pull/6602) |
+| Use case | User-facing behavior | Implementation evidence | Source status, December 7 |
+| --- | --- | --- | --- |
+| Generate a supported financial view | Describe a view in Ask Savi, confirm its scope, and preview category spending, monthly expense total, expense trend, expense comparison, or a transaction list. | [PR #6593](https://github.com/cheapreats/ce/pull/6593) | Merged |
+| Compare and save designs | Browse Bar, Donut, and daily Line previews for category spending; other supported views provide one preview. Edit scope before saving one private definition and adding it to Overview. | [PR #6598](https://github.com/cheapreats/ce/pull/6598), [confirmation improvements #8394](https://github.com/cheapreats/ce/pull/8394), [#8460](https://github.com/cheapreats/ce/pull/8460) | Merged |
+| Reopen and refresh saved widgets | Load the saved definition without regenerating its design, then refresh authorized financial data. | [PR #6586](https://github.com/cheapreats/ce/pull/6586) | Merged |
+| Manage widget visibility | Search/filter the library and show or hide entries on Overview without deleting the saved widget. | [PR #6586](https://github.com/cheapreats/ce/pull/6586), [US-03 guide](https://github.com/cheapreats/ce/tree/main/docs/ai-widgets/US-03) | Merged |
+| Refine a saved widget | Request a supported presentation change, compare Before/After, and explicitly Apply or Discard. Undo/Redo navigates accepted design revisions. | [PR #6736](https://github.com/cheapreats/ce/pull/6736) | Open; use its feature snapshot |
+| Remove an unwanted widget | Remove a widget from the library and dashboard with confirmation, cancellation, and undo support. Imported copies remain independent. | [PR #6602](https://github.com/cheapreats/ce/pull/6602) | Merged |
 
 ### Phase 2 Extensions Beyond the Original Scope
 
-| Use case | User-facing behavior | Implementation evidence |
-| --- | --- | --- |
-| Create a custom financial calculation | Describe a calculation, clarify its meaning, confirm inputs, preview the formula and results, and save a reusable private calculation. Includes monthly net cash flow and supported monetary or percentage outputs. | [PR #8185](https://github.com/cheapreats/ce/pull/8185) |
-| Create a custom Transactions view | Choose multiple owned accounts, dates, filters, grouping, comparisons, and supported formulas; preview and apply the result to Transactions as a saved view. | [PR #8481](https://github.com/cheapreats/ce/pull/8481) |
-| Customize Wallet account fields | Preview and show supported account details, such as interest rate, credit limit, available credit, utilization, or payment due day, on Wallet cards. Hide fields and undo the change. | [PR #8326](https://github.com/cheapreats/ce/pull/8326) |
-| Organize account folders through chat | Review and confirm removal of all account folders, leaving accounts ungrouped; Undo restores the previous grouping. Accounts and transactions are not deleted. | [PR #8468](https://github.com/cheapreats/ce/pull/8468) |
-| Design an app theme | Describe an appearance, edit supported colors, try the theme, then Keep or Revert. The saved custom theme belongs to the signed-in account. | [PR #7727](https://github.com/cheapreats/ce/pull/7727) |
-| Explore a saved widget's figures | Ask questions about the widget's authorized figures and browse earlier months without overwriting its saved financial scope. | [PR #6736](https://github.com/cheapreats/ce/pull/6736) |
+| Use case | User-facing behavior | Implementation evidence | Source status, December 7 |
+| --- | --- | --- | --- |
+| Create a custom financial calculation | Clarify a calculation, confirm inputs, preview its formula and results, and save a reusable private calculation. Includes monthly net cash flow and supported monetary or percentage outputs. | [PR #8185](https://github.com/cheapreats/ce/pull/8185) | Open |
+| Track budgets and forecast spending | Confirm a month/timezone, compare monthly or category budgets with posted spending, or estimate next-month spending from the last three complete months. Save and reuse the native widget. | [PR #8883](https://github.com/cheapreats/ce/pull/8883) | Open; depends on #8185 |
+| Create a custom Transactions view | Choose owned accounts, dates, filters, grouping, comparisons, and supported formulas; preview and apply a saved Transactions view. | [PR #8481](https://github.com/cheapreats/ce/pull/8481) | Open; depends on #8185 |
+| Customize Wallet account fields | Preview supported saved account details, including rates, credit limits/utilization, and applicable payment fields. Show or remove them with confirmation and Undo. | [PR #8326](https://github.com/cheapreats/ce/pull/8326) | Open |
+| Sync the personal Wallet layout | Synchronize folders and account order between devices, with offline edits and revision-conflict handling. | [PR #8468](https://github.com/cheapreats/ce/pull/8468) | Open; requires `wallet_layout_sync` |
+| Read or remove folders through chat | Read synced personal folders; review a card before removing one folder or all folders. Accounts and transactions remain intact. | [Read #8896](https://github.com/cheapreats/ce/pull/8896), [confirm changes #9046](https://github.com/cheapreats/ce/pull/9046) | Open; depends on layout sync; changes also require `ask_savi_folder_changes` |
+| Design an app theme | Describe an appearance, edit supported colors, try the theme, then Keep or Revert. The saved theme belongs to the signed-in account. | [PR #7727](https://github.com/cheapreats/ce/pull/7727) | Merged; requires `app_theme_generation` |
+| Explore a saved widget's figures | Ask about authorized figures and browse earlier months without overwriting the saved financial scope. | [PR #6736](https://github.com/cheapreats/ce/pull/6736) | Open |
 
-The [D2 review](deliverables/D2/iteration-02-review.md) and [D3 product evolution](deliverables/D3/product-evolution.md) record partner feedback and the development of the original workflow. The tables above describe functionality; the linked PRs provide implementation and verification details.
+**Availability:** All listed team features form the agreed final delivery after Savi merges the current PRs. Until that integration/deployment completes, an installed app may expose only the merged and enabled subset. Savi controls rollout flags, including those for Wallet sync/folder actions. For pre-merge review, use the matching client/backend snapshot in the [version notes](deliverables/D5-handoff.md#version-notes); for normal access, use [the existing application route](#access-the-system).
+
+The [D2 review](deliverables/D2/iteration-02-review.md) and [D3 product evolution](deliverables/D3/product-evolution.md) preserve earlier partner feedback. The [handoff record](deliverables/D5-handoff.md#partner-feedback-and-product-changes) connects documented feedback to the current implementation and remaining integration work.
 
 ### Key Use Cases
 
@@ -92,6 +110,14 @@ For a request such as combining spending and savings, Ask Savi clarifies whether
 
 Supported operations include addition, subtraction, ratios, scaling, and explicit period comparisons. These are bounded calculations over approved financial inputs, not arbitrary code execution. Incompatible periods, unsupported currency combinations, missing inputs, and division by zero produce explicit errors rather than invented values.
 
+#### Track a budget or forecast spending
+
+**User story:** As a Savi user, I want to compare spending with my saved budget or estimate next month's spending so I can review my spending plan in a reusable view.
+
+The budget increment in #8883 adds monthly budget progress, category budget progress, and next-month spending forecasts. Monthly progress uses the saved personal Spend Limit and authorized posted spending. Category progress compares saved expense plans with spending, labels unbudgeted amounts, and keeps overlapping group/child caps separate. A next-month forecast uses the last three complete months of posted transactions and compares the original estimate with actual spending after month-end.
+
+The user confirms the requested goal, month, and timezone before generating a supported preview. Budget views offer Bar, Donut, and Line presentations with shared financial snapshots. Editing preserves the saved widget's identity and Overview placement; cancellation leaves the old definition unchanged. Missing limits or unavailable conversion are explicit, and forecasts are estimates rather than guaranteed outcomes.
+
 #### Create a custom Transactions view
 
 **User story:** As a Savi user, I want to describe how to organize my transactions so I can inspect relevant activity without rebuilding filters each time.
@@ -106,11 +132,15 @@ Cancelling before Apply leaves Transactions unchanged. If saving fails after app
 
 Ask Savi prepares a proposal for one account using the requested supported fields. The user confirms the account, reviews a native Wallet preview, and chooses **Show on Wallet**. The catalog covers rates, credit limits and utilization, loan terms and payments, statement/payment days, and applicable dates. Missing or inapplicable fields are not fabricated. Owners can change the displayed fields; collaborators can see the owner's selection. Fields can be hidden from Wallet with Undo.
 
-#### Organize account folders through chat
+#### Sync and manage personal Wallet folders
 
-**User story:** As a Savi user, I want to remove account grouping through Ask Savi so I can return to an ungrouped Wallet.
+**User story:** As a Savi user, I want my personal Wallet grouping to follow me across devices, and I want to confirm a folder removal before it changes my Wallet.
 
-The confirmation card lists the device's account folders before the user chooses **Remove all folders**. The action changes local grouping only. Undo restores the previous grouping, including automatically generated groups, while that card remains mounted; it is not a persistent history after reopening the chat. This workflow does not create, rename, or remove an individual named folder.
+These are three separate implementations: layout synchronization (#8468), read-only Ask Savi folder access (#8896), and confirmed folder changes (#9046). On a compatible, enabled build, sync downloads the server layout before uploading changed folders or account order. It runs on sign-in/start, foregrounding, opening Wallet, reconnecting, and after edits. Collapsed state remains local; Business and household Wallet views do not participate.
+
+Folder changes require the user's own personal chat, both folder flags, and a client supporting the confirmation card. Removing one folder or all folders leaves accounts, balances, and transactions intact. Undo is available only while the card remains open and its resulting folder state has not changed. A reopened chat shows the recorded result without replaying the action. Creating/renaming folders and moving accounts remain Wallet operations.
+
+An offline edit stays on the device until reconnection. If another device saved first, the server revision wins and the app asks the user to make their change again. First-sync selection and production rollout still require partner decisions, recorded in the [handoff notes](deliverables/D5-handoff.md#integration-and-release-work).
 
 #### Design an app theme
 
@@ -128,18 +158,33 @@ Calculation version 1 uses a single supported currency with two minor-unit digit
 
 ### Access the System
 
-The features run within the existing Savi Finance mobile application. This course repository contains documentation, not a runnable copy of the app.
+The features run inside the Savi Finance mobile app. This course repository holds documentation; application source and some supporting links require membership in the partner's private [CE repository](https://github.com/cheapreats/ce).
 
-1. Choose a workflow and its owner from the [Team 3 feature PR table](deliverables/D4-verification.md#test-version-matrix), then use the matching [D4 version notes](deliverables/D4-verification.md#version-notes) for the mobile client and backend. PR links show the team’s implementation; SHAs identify the test snapshot. The D4 tag alone does not contain all open features.
-2. Ask the feature owner listed in [D4 submission](deliverables/D4.md) for that revision's installable test build and sample-data setup. Contact Kaiwen Yang or Yifei Yang for calculations, Ethan Duan for Transactions views, Junhua Zhou for refinement/themes, Tina Gao for design selection, and Jerry Wang for Wallet/folders. Request credentials through the team's existing private channel, not a public issue.
-3. On iOS, the partner publishes a [development-client download](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0/sba-mobile/development-client.md). This is a development shell, not proof of a D4 feature build: confirm native compatibility, connect it to Metro at the selected commit, and use the matching backend. Developers can instead follow Local Setup below.
-4. Sign in with the authorized test account, confirm the sample accounts and period with the owner, then follow the relevant walkthrough and its expected result. A theme test additionally needs `app_theme_generation` enabled.
+**Partner/user route:** Use Savi's existing application and sign in to your authorized account. Savi deploys the final team changes after its scheduled PR merges. Official installation entry points are:
 
-**Access limitation:** No revision-matched, installable D4 client or development API URL is published in these submission documents. The partner development client is not a self-contained D4 distribution. The owner must supply the build/backend pairing before an external reviewer can test without setting up development tools. The recording below provides a visual walkthrough, not a substitute for that access.
+| Platform | Official installation entry |
+| --- | --- |
+| iOS / iPadOS — Canada | [Savi Finance on the Canadian App Store](https://apps.apple.com/ca/app/savi-finance/id1672669909) |
+| iOS / iPadOS — United States | [Savi Finance on the US App Store](https://apps.apple.com/us/app/savi-finance/id1672669909) |
+| Android | [Savi Finance on Google Play](https://play.google.com/store/apps/details?id=com.centro.savi) |
+
+These are the storefronts linked by Savi's website configuration and checked against the public listings. Savi manages distribution, account access, subscription entitlements, and rollout. A production installation exposes the features included in that release and enabled for that account; the links do not certify that the open PRs below are released. Ask Savi can show a Pro upsell when the account lacks the required entitlement.
+
+**Developer/reviewer route:** If you need an open feature, use its [version notes](deliverables/D5-handoff.md#version-notes) and the [developer setup](docs/developer-handoff.md#first-start). Build the client locally or obtain a compatible internal client from the partner's [development-client page](https://github.com/cheapreats/ce/blob/main/sba-mobile/development-client.md). The published iOS client is a native development shell: it needs Metro and a matching API; it is not a standalone D5 application. Android can be built using the documented local setup.
+
+Before following a walkthrough:
+
+1. Confirm the selected build includes that feature using the tables above. For an open PR, run the API and mobile bundle from the same snapshot.
+2. Sign in to the intended account and profile. Use a personal profile for calculations and Wallet layout/folder workflows; ensure Ask Savi access is enabled for the authorized test account.
+3. For development, use the partner's [test-account setup](https://github.com/cheapreats/ce/blob/main/sba-mobile/e2e/README.md) and synthetic sample data. Credentials remain in approved private configuration. Private-repository access or account provisioning is handled by Savi, rather than requiring an original student contributor.
+4. Confirm accounts, currency, timezone, and the dates containing sample transactions. Theme generation needs `app_theme_generation`; personal Wallet sync needs `wallet_layout_sync`; chat folder changes additionally need `ask_savi_folder_changes` and a compatible card renderer.
+5. Follow the relevant walkthrough and compare its expected result. If a feature is missing, consult [recovery](#recovery-and-data-management) before changing data or retrying a save.
+
+Delivery uses Savi's existing application, environment configuration, and automatic deployment after merge. Before integration, the feature snapshots support development/review. The team-designated integrated demo snapshot and its actual validation results are recorded below; Savi's eventual deployment will identify its own merged revision. Deployment and configuration remain with Savi's existing maintainers.
 
 ### User Walkthrough
 
-Use sample accounts with income, expenses, refunds, and transfers, plus a period without eligible transactions. Theme generation requires the configured `app_theme_generation` feature flag and a compatible client. The following examples describe desired requests; account names and periods should match the test data.
+Use synthetic accounts with income, expenses, refunds, and transfers, plus an account or period without eligible transactions. Choose dates that actually contain the fixture data; relative prompts such as "last month" move with the calendar. The examples below require the corresponding merged or open-feature snapshot; account names, currency, and periods should match the test data.
 
 ### Create a financial view
 
@@ -170,13 +215,23 @@ Use sample accounts with income, expenses, refunds, and transfers, plus a period
 
 ### Create and reuse a custom calculation
 
-1. Ask for a calculation such as "Show my spending plus transfers into savings for November."
+1. Ask for a calculation such as "Show my spending plus transfers into savings." Explicitly select the month containing the sample transactions when asked.
 2. Answer clarification questions and confirm the exact accounts, period, timezone, and currency.
 3. Review the formula, labeled result, and available source details before saving.
 4. Save the calculation, reopen it from saved calculations or Overview, and refresh it.
 5. Edit its account or date scope, preview the result, then save or cancel the edit.
 
 **Expected result:** The backend computes the result from authorized data. A saved scope edit retains the widget's identity and dashboard placement; cancellation preserves the previous definition. Refreshing does not ask the model to rebuild the formula.
+
+### Track a budget or forecast spending
+
+1. Use the budget-capable final PR snapshot, with a saved personal Spend Limit or category expense plan and known posted transactions.
+2. Ask to show monthly budget progress, category budget progress, or next-month spending. Confirm the intended goal, month, and timezone.
+3. For a budget view, compare Bar, Donut, and Line previews and review the limit, spending, remaining amount/overage, and any unbudgeted spending.
+4. Save the widget, reopen/refresh it, and check Overview. Edit its scope, first Cancel and then save a deliberate change.
+5. For a forecast, review its historical period and estimate; after the target month closes, compare the saved estimate with actual spending.
+
+**Expected result:** Shared budget presentations use consistent financial data. Scope edits retain the widget ID and placement. A missing budget or unsupported conversion produces an explicit state. Deleting the widget preserves transactions, limits, and expense plans.
 
 ### Create a custom Transactions view
 
@@ -189,12 +244,24 @@ Use sample accounts with income, expenses, refunds, and transfers, plus a period
 
 ### Personalize the Wallet
 
-1. Ask to show an applicable field, such as the interest rate on a savings account.
-2. Confirm the account, review the preview, and choose **Show on Wallet**. Open Wallet to check the field.
-3. Hide the field and use Undo to restore it.
-4. Separately, ask to remove all account folders. Review the listed folders, confirm removal, and use Undo to restore grouping.
+On the Wallet-fields snapshot:
 
-**Expected result:** Account-field preferences are saved on the account. Folder removal affects only local grouping; accounts, balances, and transactions remain intact.
+1. Ask to show an applicable field, such as the saved interest rate on a savings account.
+2. Confirm the account, review the Wallet preview, and choose **Show on Wallet**. Open Wallet to check the field.
+3. Ask to remove the field, confirm the account, and review the preview before choosing **Remove from Wallet**. Use Undo while offered.
+
+**Expected result:** Preferences are saved on the account, and changing them requires ownership. Missing or inapplicable values produce an explanation rather than a fabricated rate. This does not edit the underlying financial value.
+
+On the enabled personal Wallet sync/folder snapshot:
+
+1. Open the same authorized personal account on two compatible test clients. Change folders or account order on one, then open Wallet on the other.
+2. For read access, ask "What Wallet folders do I have?" after the layout has synced.
+3. For removal, use your own Ask Savi chat and ask "Remove my Travel folder" or "Remove all my account folders." Review the named folders and the accounts that will remain, then confirm on the card.
+4. Check Wallet and use **Undo** before closing the card. After closing/reopening the chat, verify that the previous action is displayed without offering to execute it again.
+
+**Expected result:** Enabled sync propagates folder/order edits. Removal changes grouping, leaving financial records intact. An intervening edit prevents stale Undo; concurrent saves can require making a local change again. These are open-PR workflows, not currently documented production features.
+
+**Known chat limitation:** The folder PRs report that shared Ask Savi reply filtering can replace folder summaries or refusal reasons with a generic sentence. If the expected card does not appear, no removal should be assumed. Check the flags/client/profile and the [tracked integration issue](deliverables/D5-handoff.md#integration-and-release-work); do not repeatedly confirm an unseen action.
 
 ### Try and save a theme
 
@@ -204,6 +271,35 @@ Use sample accounts with income, expenses, refunds, and transfers, plus a period
 4. Try the theme again and choose **Keep**. Use theme settings to select or remove the saved theme.
 
 **Expected result:** Trying a theme is temporary; keeping it saves the account's custom theme. A failed save leaves the trial available rather than claiming success.
+
+### Product Polish and Robustness
+
+| Rubric focus | Concrete user-facing behavior | Implementation reference |
+| --- | --- | --- |
+| User experience | Confirm scope and compare previews before saving; search/filter the widget library; use explicit Save/Cancel, Apply/Discard, and Try/Keep/Revert choices. Feedback distinguishes a temporary preview from a saved change. | [Design/confirmation #6598](https://github.com/cheapreats/ce/pull/6598), [#8394](https://github.com/cheapreats/ce/pull/8394), [library #6586](https://github.com/cheapreats/ce/pull/6586), [themes #7727](https://github.com/cheapreats/ce/pull/7727) |
+| Responsiveness | Reopening a saved native widget refreshes its values without another AI generation. Transactions summary cards keep a stable loading/result height and reuse cached nearby results. Loading, empty, and failed states remain distinct. | [Saved-widget refresh #6586](https://github.com/cheapreats/ce/pull/6586), [Transactions #8481](https://github.com/cheapreats/ce/pull/8481) |
+| Error handling and robustness | Offer operation-specific retry; preserve a cloud-saved widget if initial dashboard placement fails; reject stale revision writes and unauthorized scopes; clear stale profile data; offer Undo only where the current state permits it. | [Save/recovery #6598](https://github.com/cheapreats/ce/pull/6598), [refinement #6736](https://github.com/cheapreats/ce/pull/6736), [Wallet sync #8468](https://github.com/cheapreats/ce/pull/8468), [folder changes #9046](https://github.com/cheapreats/ce/pull/9046) |
+
+These are the implemented interactions to demonstrate in the final user flow. The validation section records what was actually executed; it supplies no measured response-time benchmark. The recovery table below explains what a user should do when a request, save, refresh, or synchronization fails.
+
+### Recovery and Data Management
+
+| What you see | What to do | Expected safe outcome |
+| --- | --- | --- |
+| Ask Savi opens a Pro screen or a feature is absent | Check the account's entitlement, installed version, profile, and rollout with Savi. For open features, use the documented development snapshot. | No promise that updating production alone enables an unmerged feature. |
+| Loading, generation, or refresh fails | Check connectivity and the displayed error; retry that operation. Developers should check API health and server-side model configuration. | A failed refresh is not a zero balance. Reopen and reauthorize before trusting previous figures. |
+| A preview has no eligible transactions | Check dates, account, timezone, transfers, and excluded-transaction filters against the sample data. | A genuine empty result is distinguished from retrieval failure. |
+| A calculation is unsupported or ambiguous | Clarify its meaning and confirm the exact scope. Use a supported same-currency operation; correct missing data or a zero denominator. | No arbitrary code or invented financial values are executed. |
+| Save or revision conflict | Reopen the current saved definition before applying the intended change again. If saving succeeded but Overview placement failed, reopen from the library and retry placement. | The existing identity and revision are preserved; avoid creating duplicate copies as a recovery step. |
+| A Wallet field is unavailable | Check that the account has that applicable saved value and that you own it. Edit account details through the standard account flow if needed. | A display preference does not fabricate or change the source value. |
+| Wallet changed on another device | Let sync apply the current server layout, then make the intended folder/order change again. Offline edits remain local pending reconnection. | The revision conflict is visible; an unsaved local edit is not silently claimed as synchronized. |
+| A theme fails to save | Keep or revert the trial deliberately, then retry saving when connectivity returns. | Trial appearance and saved account theme remain distinct. |
+
+Use **Customize Widgets** to hide a widget when you only want to remove it from Overview. Hiding preserves its saved definition; use its removal action when you intend to remove the entry. Show/hide and Overview placement are profile-scoped device preferences, so reinstalling is not a recovery method for them. Saved native definitions remain on the server, subject to account access.
+
+Manage a kept custom theme through **Account → Theme**. Folder actions alter grouping; they do not delete accounts or transactions. Undo duration and persistence differ by workflow: use the currently offered control, and do not treat a reopened chat as a permanent undo history. Native widgets discussed here are in-app Overview cards, separate from operating-system home-screen widgets.
+
+For unresolved application/account problems, use [Savi Contact Support](https://financesavi.com/contact), which also lists `hello@financesavi.com`. Repository/environment access remains with Savi's administrators. Include the app version, environment, profile type, steps, time, and error text; a maintainer can collect a request identifier when available. Share account credentials and financial evidence only through Savi's approved private channels. The original students are recorded for contribution history, rather than required for routine operation.
 
 ## Development Requirements
 
@@ -224,33 +320,22 @@ The earlier plan mentioned Gemini Flash / Antigravity for AI-related work. The a
 
 ### Prerequisites
 
-Developers need Git, Node.js and npm compatible with the partner repository, the Go/Bazel toolchain, Docker for local service dependencies, and a supported mobile device or emulator. iOS simulator development requires macOS and Xcode; Android development requires the Android SDK and emulator setup.
+Use Git/GitHub access to CE, **Node.js 24** (the current mobile CI version) and npm, Docker, and Bazelisk. The inspected main snapshot pins **Bazel 9.0.0**, **Expo SDK 57**, and **React Native 0.86.3**. Each feature snapshot's lockfiles and toolchain files remain authoritative. Bazel manages backend dependencies/toolchains; use its workflow rather than a system Go installation to build the services.
 
-Use the versions and platform instructions in the partner repository rather than installing arbitrary latest releases. Access to the private codebase and authorized development configuration is required.
+iOS requires macOS and Xcode with the selected SDK/simulator; Android requires the Android SDK, emulator/device, and its native build prerequisites. Savi's app uses native modules absent from Expo Go, so install or build a compatible **development client**.
 
 ### Local Setup
 
-1. Clone the [partner repository](https://github.com/cheapreats/ce) and check out the revision for the feature being tested. The [D4 release (`D4-team3`)](https://github.com/cheapreats/ce/releases/tag/D4-team3) tags the `main` commit that contains the merged widget workflow, and pins each feature still under partner review to its own commit; [D4 submission](deliverables/D4.md) lists the same revisions. The open feature branches conflict with each other, so run each open feature from its own commit rather than combining them. Custom Transactions views ([cheapreats/ce#8481](https://github.com/cheapreats/ce/pull/8481)) are stacked on custom calculations ([cheapreats/ce#8185](https://github.com/cheapreats/ce/pull/8185)), so its commit includes both.
-2. Follow the partner's [local-development instructions](https://github.com/cheapreats/ce/blob/main/docs/agents/local-development.md) and [Docker-backed setup](https://github.com/cheapreats/ce/blob/main/dev/README.md). Install mobile dependencies from `sba-mobile/` with `npm ci`.
-3. Prepare the [API configuration](https://github.com/cheapreats/ce/blob/main/sf1/api/.env.example) and [mobile configuration](https://github.com/cheapreats/ce/blob/main/sba-mobile/.env.example). Set the mobile API address for the device or emulator. Keep provider keys on the server; `EXPO_PUBLIC_*` values are bundled with the app and must not contain secrets.
-4. Start the backend and its local dependencies using the documented setup, then run `make dev-status` from the partner repository root. Configure authorized model access for natural-language walkthroughs; deterministic test fixtures can exercise supported local flows without a live model.
-5. From `sba-mobile/`, build and launch the development client:
+Follow [First start](docs/developer-handoff.md#first-start) for the ordered commands and checkpoints:
 
-   ```bash
-   npm run ios
-   # Or, for Android:
-   npm run android
-   ```
+1. Clone CE and select a snapshot from the [version notes](deliverables/D5-handoff.md#version-notes). Use that checkout for both API and mobile code. Do not combine open feature branches without resolving dependencies and retesting.
+2. Install root tooling with `npm ci`, start Docker, and run `make check-deps`. Start the backend with `make dev-up` in a dedicated terminal; in another terminal run `make dev-status`.
+3. Install the independent mobile dependencies with `npm ci` from `sba-mobile/`.
+4. Configure local OAuth/RPC using `make dev-mobile` from the CE root and trust the checkout's local CA on the selected simulator/device using the partner's device guide. The app otherwise defaults to production. Restart Metro after endpoint changes.
+5. Build the development client with `npm run ios` or `npm run android` from `sba-mobile/`. For a compatible installed client, run `npx expo start --dev-client --clear`.
+6. Use the private repository's authorized test-account setup, prepare synthetic data, and verify the walkthrough's expected results. Configure server-side model access for natural-language requests and the relevant feature flags/capabilities.
 
-   For an already installed compatible development client, start Metro with:
-
-   ```bash
-   npx expo start --dev-client
-   ```
-
-6. Use the partner's [documented test-account setup](https://github.com/cheapreats/ce/blob/main/sba-mobile/e2e/README.md), prepare representative sample data, and follow the walkthroughs above. Confirm that required feature flags and client capabilities are enabled for the test build.
-
-The platform scripts do not replace dependency or native build setup. Backend services use the repository's Go/Bazel workflow. Secrets and account credentials belong in approved private configuration, not this README.
+The developer guide covers alternate ports, HTTPS sign-in, native compatibility, model configuration, targeted tests, and teardown. Provider keys stay on the server; `EXPO_PUBLIC_*` values are bundled into the client and must contain no secrets.
 
 ### External Dependencies and Third-Party Software
 
@@ -265,7 +350,7 @@ Model use differs by workflow. Calculation planning sends the user's request, cl
 - **AI integration:** Ask Savi routes requests to bounded tools. Models interpret intent and propose structured definitions; financial authorization is enforced independently by backend code.
 - **Widget contract:** An artifact contains the native component tree, a plan describes required financial bindings, and a snapshot contains values for those bindings. The renderer accepts supported components rather than executing generated application code.
 - **Calculation contract:** A versioned plan describes approved inputs and expression operations. The Go backend evaluates it with exact rational arithmetic and explicit rounding. The mobile app checks the returned plan hash and renders typed results; it does not execute financial formulas on the device.
-- **Custom interfaces:** Transactions views extend saved-filter contracts, Wallet fields extend account preferences, account-folder removal changes device-local grouping preferences, and themes use validated theme tokens. Each workflow reuses the relevant native screen instead of replacing the app with generated screens.
+- **Custom interfaces:** Transactions views extend saved-filter contracts, Wallet fields extend account preferences, Wallet folder changes update native grouping preferences, the layout-sync feature persists supported personal layout fields, and themes use validated theme tokens. Each workflow reuses the relevant native screen instead of replacing the app with generated screens.
 
 | Stored content | Persistence and ownership |
 | --- | --- |
@@ -274,9 +359,9 @@ Model use differs by workflow. Calculation planning sends the user's request, cl
 | Custom Transactions views | Existing saved-filter documents with an additional validated view definition. |
 | Wallet fields | Account-level `walletFields` preferences; changing them requires ownership. |
 | Custom theme | One backend custom-theme record per authenticated Identity, shared across its profiles. Built-in theme choice is device-local. |
-| Account folders | Device-local grouping preferences; removing folders does not delete financial records. |
+| Account folders and order | Device-local without the sync feature. The enabled #8468 snapshot stores a personal Identity/profile layout in `accountlayouts` with revisions; collapsed state remains local. Confirmed #9046 folder changes use that sync path and do not delete financial records. |
 
-See the [widget architecture and contracts](https://github.com/cheapreats/ce/tree/main/docs/ai-widgets/US-03), [calculation design](https://github.com/cheapreats/ce/blob/0c422e9ffd5ed25b4c554e6aac443e9fbe93430b/docs/ai-widgets/custom-financial-calculations.md), and [theme documentation](https://github.com/cheapreats/ce/blob/main/sba-mobile/theme/README.md) for implementation details.
+See the [widget architecture and contracts](https://github.com/cheapreats/ce/tree/main/docs/ai-widgets/US-03), [calculation design](https://github.com/cheapreats/ce/blob/9f6390c1c87736b5c65497a1bf9268cdf0dcb5a0/docs/ai-widgets/custom-financial-calculations.md), and [theme documentation](https://github.com/cheapreats/ce/blob/main/sba-mobile/theme/README.md) for implementation details.
 
 ### Non-Functional Requirements
 
@@ -297,13 +382,57 @@ The project includes mobile unit/component tests, Go validation and handler test
 | Area | Coverage and representative test locations |
 | --- | --- |
 | Widget creation and persistence | Confirmation, consistent previews, selection, cancellation, repeated save, and placement recovery. `widgetDesignSlice.spec.ts`, `WidgetDesignMessage.spec.tsx`, and `monthly-widget-design-rpc.hermetic.ts`. |
+| Budgets and forecasts | Intent clarification, consistent presentation snapshots, saved editing, limits/missing data, payer shares, refunds, ownership, and forecast evidence. `budgetWidget.spec.ts`, `categoryBudget.spec.ts`, `budgetInvariants.spec.ts`, and budget/forecast RPC definitions in #8883. |
 | Custom calculations | Exact arithmetic, invalid operands, ownership, rate limits, plan-hash validation, revisions, and refresh. `sf1/widgettree/calculation_test.go`, `manage_ai_widgets/calculation_security_test.go`, `customCalculationService.spec.ts`, and `customCalculation-rpc.hermetic.ts`. |
 | Custom Transactions views | Apply/save/Undo, grouping, bounded queries, currency-separated summaries, saved-view compatibility, and profile-switch races. `CustomViewPreviewCard.spec.tsx`, saved-filter handler tests, and `listTransactions-custom-view-rpc.hermetic.ts`. |
-| Wallet fields and folders | Explicit confirmation, missing/inapplicable values, owner-only updates, show/hide/Undo, and no folder write before confirmation. `AccountFieldWidgetChatCard.spec.tsx`, `AccountFoldersChatCard.spec.tsx`, and `updateAccount-walletFields-rpc.hermetic.ts`. |
+| Wallet fields | Explicit confirmation, missing/inapplicable values, owner-only updates, and show/remove/Undo. `AccountFieldWidgetChatCard.spec.tsx`, `WalletFieldPreview.spec.tsx`, and `updateAccount-walletFields-rpc.hermetic.ts`. |
+| Personal Wallet layout and folders | Sync lifecycle, offline/concurrent saves, profile isolation, and confirmed removal. `AccountLayoutSyncAgent.spec.tsx`, `accountLayoutSync.spec.ts`, `accountLayout-rpc.hermetic.ts`, and the folder card tests in #9046. |
 | Theme customization | Theme validation, trial/Keep/Revert, account persistence, and older-client capability handling. `theme/customTheme.spec.ts`, `components/theme/accountTheme.spec.ts`, and `appTheme-rpc.hermetic.ts`. |
 | Saved-widget refinement | Scope preservation, proposal validation, stale revisions, Apply/Undo/Redo, and retry behavior. `widgetRefinementService.spec.ts`, `widgetRefinementSlice.spec.ts`, and `refineAiWidget-rpc.hermetic.ts`. |
 
 Feature PRs also record simulator walkthroughs and screenshots for preview, confirmation, saving, reopening, and reversible changes. Coverage is feature- and platform-specific. Deterministic fixtures test repeatable UI/data paths; a natural-language walkthrough additionally exercises model interpretation. Use sample data for both, and keep credentials and financial details out of published evidence.
+
+### Final Delivery Validation
+
+The team-selected **`demo/all-unmerged` integrated snapshot** is the target for combined verification. Its exact revision is pinned in the [version notes](deliverables/D5-handoff.md#version-notes). On December 7, 2026 (Toronto), two existing self-hosted workflows were dispatched against that same commit: [CI Main](https://github.com/cheapreats/ce/actions/runs/47942168699) and [Hermetic Tests](https://github.com/cheapreats/ce/actions/runs/47942174272). These are validation runs; no production deployment was triggered.
+
+#### Integrated snapshot results
+
+| Check | Actual result | Evidence / interpretation |
+| --- | --- | --- |
+| Included final PR submissions | Passed: 10/10 captured PR heads are ancestors of this snapshot. | Covers calculations, budgets, Transactions, refinement, authorization, Wallet fields/sync/folders, and the supporting test follow-up. |
+| RPC access catalog | Passed: 558 security declarations verified. | Local `node scripts/access-catalog/generate.mjs --check` on the integrated checkout. |
+| Mobile TypeScript | Failed: checker reports 15 new diagnostics against its baseline. | [TypeScript job](https://github.com/cheapreats/ce/actions/runs/47942168699/job/147058915006); includes the `ACCOUNT_FIELDS` presentation mapping, account-field catalog typing, navigation/test mocks, and folder/sync types. |
+| Mobile lint | Failed: 4 errors; 4,340 warnings reported. | [Mobile validation job](https://github.com/cheapreats/ce/actions/runs/47942168699/job/147058914951); import ordering, hook dependencies, and the `BudgetEditService.ts` filename. |
+| Mobile Jest and receipt-date regression | Not run: both steps were skipped after lint failed. | A completed validation job is not a Jest pass; feature-level results below remain separate evidence. |
+| Backend build | Passed | [Bazel build/test job](https://github.com/cheapreats/ce/actions/runs/47942168699/job/147058914779). |
+| Backend tests | Failed | 1,056/1,060 Bazel test targets passed; 4 failed. Later Lobby checks were skipped. See the diagnostic notes for all four failures. |
+| RPC API / batch-worker build | Passed | [Integration service build](https://github.com/cheapreats/ce/actions/runs/47942174272/job/147059720122) on the same pinned source. |
+| Standalone MongoDB checks | OAuth: Passed; split lifecycle regressions: Passed; ledger pipelines: Failed | [OAuth, split-lifecycle, and ledger checks](https://github.com/cheapreats/ce/actions/runs/47942174272/job/147059720122) use isolated test state. |
+| RPC hermetic integration | Not run | [Isolated API/MongoDB/Redis integration job](https://github.com/cheapreats/ce/actions/runs/47942174272/job/147059720122); Full suite skipped after the ledger preflight failed: 12/13 Bazel targets passed, with two calculation-details assertions failing in the remaining target. |
+| Normal-app device walkthrough | Not rerun during this check. | The branch author records an earlier API build and Android app launch; the D5 video will be uploaded separately. |
+
+**Overall: the integrated snapshot is not a passing release check.** The observed mobile type/lint failures remain, and skipped tests are explicitly unverified. Use the [diagnostic notes](deliverables/D5-handoff.md#integrated-snapshot-diagnostics) and linked jobs for the next fixes. These results certify only what ran at the pinned demo snapshot; Savi's eventual main merges and deployment have their own revision.
+
+#### Earlier feature-level evidence
+
+The table below retains the December 7 pre-integration capture. Functional results are author-reported at the revisions identified inside each PR; carried-forward or earlier results are labeled. Its CI column describes those individual PR heads, rather than the integrated snapshot tested above.
+
+| Delivery area | Recorded functional validation | CI observed at the captured PR head |
+| --- | --- | --- |
+| Merged widget, selection, library, removal, and theme baseline | Historical walkthrough/test evidence is retained in the [D4 record](deliverables/D4-verification.md). | Included in the combined regression still to be recorded after integration. |
+| Calculations / security [#8185](https://github.com/cheapreats/ce/pull/8185#verification) | PR reports 164/164 restoration mobile tests and 8/8 Go targets passing; focused calculation RPC evidence is also recorded. | [Mobile tests passed](https://github.com/cheapreats/ce/actions/runs/47470139717/job/145530120398); [mobile validation failed](https://github.com/cheapreats/ce/actions/runs/47470139717/job/145530120422); backend/hermetic jobs skipped. |
+| Budgets / forecasts [#8883](https://github.com/cheapreats/ce/pull/8883#verification) | Carried-forward source evidence: 32/32 real-model intent cases, 196/196 mobile tests, 6/6 Go targets, and 2/2 budget RPC workflows passed. | [Static gates failed](https://github.com/cheapreats/ce/actions/runs/47419321476/job/145343773536) and [Required Checks failed](https://github.com/cheapreats/ce/actions/runs/47419321476/job/145354665552); hermetic job skipped. |
+| Transactions [#8481](https://github.com/cheapreats/ce/pull/8481#verification) | PR reports 15/15 Go targets passed; local hermetic run: 493 passed, 1 failed, 1 skipped; related Jest run: 7,670 passed, 3 failed. | [Mobile tests passed](https://github.com/cheapreats/ce/actions/runs/47530197453/job/145711204662); [mobile validation failed](https://github.com/cheapreats/ce/actions/runs/47530197453/job/145711204721); backend/hermetic jobs skipped. |
+| Refinement / Undo [#6736](https://github.com/cheapreats/ce/pull/6736#verification) | PR records real-model conversations, device walkthroughs, and passing focused RPC checks on earlier revisions. Its earlier 361/361 hermetic CI result is historical. | [Mobile tests failed](https://github.com/cheapreats/ce/actions/runs/47735773334/job/146366374242) and [mobile validation failed](https://github.com/cheapreats/ce/actions/runs/47735773334/job/146366374179); latest [Required Checks failed](https://github.com/cheapreats/ce/actions/runs/47736774599/job/146417515290); hermetic skipped. |
+| Saved-plan authorization [#8535](https://github.com/cheapreats/ce/pull/8535#verification) | PR reports 13/13 widget RPC scenarios passed; presubmit passed 25/26 checks with a recorded cleanup-fixture failure. | No check runs returned for the captured head; remote execution is not confirmed here. |
+| Wallet fields [#8326](https://github.com/cheapreats/ce/pull/8326#verification) | Android show/remove flows recorded in Light/Dark modes. Local unit/hermetic execution was not reported; iOS/device coverage remains unconfirmed. | No check runs returned for the captured head; remote execution is not confirmed here. |
+| Wallet layout sync [#8468](https://github.com/cheapreats/ce/pull/8468#verification) | Local domain scenario passed 1/1 on the pre-rebase December 2 revision; Android captures cover synchronization and conflicts. | [Mobile tests passed](https://github.com/cheapreats/ce/actions/runs/47473858391/job/145541069391); [mobile validation failed](https://github.com/cheapreats/ce/actions/runs/47473858391/job/145541069340); latest [Required Checks failed](https://github.com/cheapreats/ce/actions/runs/47490849193/job/145591573610); hermetic skipped. |
+| Folder reads [#8896](https://github.com/cheapreats/ce/pull/8896#verification) | PR defines access/profile/visibility tests; no local end-to-end chat result reported. | [Backend job passed](https://github.com/cheapreats/ce/actions/runs/47473867741/job/145539182771); [hermetic failed](https://github.com/cheapreats/ce/actions/runs/47473867741/job/145601373283) and [Required Checks failed](https://github.com/cheapreats/ce/actions/runs/47473867741/job/145612861239). |
+| Confirmed folder changes [#9046](https://github.com/cheapreats/ce/pull/9046#verification) | December 6 Android captures show remove-one/remove-all and successful layout saves. Earlier manual Undo is reported; Light Mode and a fresh local automated run were not recorded. | Only a [successful secrets preflight](https://github.com/cheapreats/ce/actions/runs/47754183828/job/146413683071) was returned; application tests are not established by it. |
+| Supporting hosted-MCP/trip tests [#7732](https://github.com/cheapreats/ce/pull/7732#verification) | PR reports an earlier hermetic run with 406/407 passing and one investment-performance assertion failure. | No check runs returned for the captured head; the older run is reported evidence, not a newly observed pass. |
+
+The combined run above supersedes the earlier “awaiting combined verification” status. Individual historical passes do not override a failing integrated check. Follow the [developer commands](docs/developer-handoff.md#testing-and-verification) when verifying a fix, and record the tested revision with its result.
 
 ### Automated Testing and Review Evidence
 
@@ -316,36 +445,17 @@ The partner's existing CI infrastructure runs automated checks for our changes. 
 | Review and regression testing | Feature PRs document behavior and test coverage. Partner feedback drives follow-up UI and interaction regressions, including confirmation copy and account selection. |
 | Infrastructure ownership | Savi manages the self-hosted runners, secrets, deployment services, and branch protections. We extend feature tests and use this infrastructure rather than claiming to have built the partner's CI platform. |
 
-Run tests from the feature revision that contains them. The open branches are separate; the following test files are not all present in the tagged release or in one combined checkout.
+Run tests from the selected [handoff snapshot](deliverables/D5-handoff.md#version-notes); files for an open feature are not necessarily present on main. The [developer guide](docs/developer-handoff.md#testing-and-verification) provides focused mobile, Bazel, and hermetic commands, including the required stack environment for direct test-runner invocations.
 
-| Checkout | Focused mobile test command (from `sba-mobile/`, after `npm ci`) |
-| --- | --- |
-| Tagged D4 release | `npm test -- --runInBand theme/customTheme.spec.ts` |
-| Calculations D4 commit | `npm test -- --runInBand services/widgets/customCalculationService.spec.ts` |
-| Transactions D4 commit (includes calculations) | `npm test -- --runInBand services/widgets/customCalculationService.spec.ts components/custom-views/CustomViewPreviewCard.spec.tsx` |
-| Refinement D4 commit | `npm test -- --runInBand services/widgets/widgetRefinementService.spec.ts` |
-| Wallet fields D4 commit | `npm test -- --runInBand AccountFieldWidgetChatCard.spec.tsx` |
-| Account folders D4 commit | `npm test -- --runInBand AccountFoldersChatCard.spec.tsx` |
-
-See the [team feature PRs](deliverables/D4-verification.md#test-version-matrix), [version notes](deliverables/D4-verification.md#version-notes), and [observed CI results](deliverables/D4-verification.md#ci-results-for-the-submitted-revisions) for the implementations, exact test commits, successful jobs, and unresolved checks. Author-reported local tests and a successful individual job do not establish a green full suite.
-
-Use the mobile package's configured lint and type checks, and run relevant backend tests through Bazel from `sf1/`, for example:
+For example, from `sba-mobile/` on the calculations or Transactions snapshot:
 
 ```bash
-cd sf1
-bazel test //widgettree/... //api/rpc/handlers/manage_ai_widgets/... --test_output=errors
+npm test -- --runInBand services/widgets/customCalculationService.spec.ts
 ```
 
-For the calculations or Transactions revision, after starting the documented local test services and checking `make dev-status`, run the applicable hermetic scenario from the partner repository. The Transactions scenario requires the Transactions revision:
+For API behavior changes, run the affected Bazel targets and hermetic scenarios separately; a unit-test pass does not establish the authenticated persistence behavior. Follow CE's per-path verification rules and inspect required CI results at the same commit.
 
-```bash
-cd smoke-tests/hermetic
-npm ci
-npm run test:hermetic:filter -- customCalculation
-npm run test:hermetic:filter -- listTransactions-custom-view
-```
-
-Follow the verification rules at the selected commit for required presubmit and API/model hermetic gates. Run the relevant checks from the partner repository root; these are application checks, not checks provided by this documentation repository. Individual PRs contain revision-specific execution records. The [NFR evidence map](deliverables/D4-verification.md#non-functional-requirements-evidence) links the stated requirements to their test sources and recorded results.
+The [D4 test-version matrix](deliverables/D4-verification.md#test-version-matrix), [D4 version notes](deliverables/D4-verification.md#version-notes), and [D4 CI capture](deliverables/D4-verification.md#ci-results-for-the-submitted-revisions) describe those historical submissions. Current source/PR status is recorded in [D5 handoff notes](deliverables/D5-handoff.md); it does not relabel those earlier results as a new test run.
 
 ## Deployment and GitHub Workflow
 
@@ -365,16 +475,19 @@ Use descriptive branch names such as `feat/<ticket-id>-<description>`, `fix/<tic
 
 ### Deployment
 
-| Environment | Automation and verified evidence |
+Savi automatically deploys merged CE changes through its existing pipeline and controls internal merge/release scheduling. Its staff already own Railway environments, runtime configuration/credentials, rollout flags, and Expo/EAS distribution. The team hands over the current final PR set and documentation within that established process.
+
+| Area | Operational handoff |
 | --- | --- |
-| Local development | Docker-backed dependencies, Go/Bazel services, and an Expo development client. Run the selected feature commit with authorized sample accounts. |
-| Partner development configuration | The [Railway workflow](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0/.github/workflows/railway-config.yaml) plans/applies the declared development configuration on a `main` push. [D4 development sync succeeded](https://github.com/cheapreats/ce/actions/runs/46097898155/job/140833883138) at `e663f4ebbc`. This proves configuration reconciliation, not a deployed development API. |
-| Partner production configuration | The same workflow separately reconciles production. [D4 production sync succeeded](https://github.com/cheapreats/ce/actions/runs/46097898155/job/140833883228) at `e663f4ebbc`. Repository-backed application deployments are managed by Railway independently. |
-| Mobile distribution | The partner's [iOS EAS workflow](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0/.github/workflows/expo_build_ios.yaml) is manually dispatched. Do not count it as automatic mobile deployment or as a revision-matched D4 test build. |
+| Local development | Docker dependencies, Go/Bazel services, and an Expo development client; use the same feature snapshot for API and bundle and verify `make dev-status`. |
+| Railway configuration | `.railway/variables.json` declares per-service/environment values; main's configuration workflow reconciles them. Required secrets are provisioned privately and checked by secret preflight. See [configuration ownership](docs/developer-handoff.md#configuration-and-release-management). |
+| Application runtime | Savi's existing pipeline deploys merged CE changes. Its maintainers use deployment status, service logs, health, and authenticated smoke tests to confirm the resulting runtime. |
+| Mobile distribution | Savi manages distribution of the existing app, including the [iOS EAS workflow](https://github.com/cheapreats/ce/blob/main/.github/workflows/expo_build_ios.yaml), native runtime compatibility, and store/internal builds. Development clients use Metro during local development. |
+| Recovery | Follow the partner's deployment history and [recovery procedure](docs/developer-handoff.md#diagnosis-and-recovery). Restore a compatible client/API pairing and check stored-definition compatibility before re-enabling a feature. |
 
-**Two-environment evidence boundary:** Both configuration jobs succeeded, but the [Railway configuration](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0/.railway/README.md) lists only two development services, and configuration apply does not verify application startup or health. These records alone do not prove automatic deployment of the runnable application to both dev and production. The [verification guide](deliverables/D4-verification.md#deployment-evidence) records what remains to be demonstrated: application service deployment, source revision, and a feature smoke test in each environment.
+The [production topology](https://github.com/cheapreats/ce/blob/main/docs/production-topology.md) identifies service responsibilities. The [production API health endpoint](https://api-v2.financesavi.com/healthz) checks availability, not the rollout of open PRs. The current combined snapshot has been checked in [Final Delivery Validation](#final-delivery-validation). Savi continues to own official merge/deployment scheduling and runtime health verification.
 
-The [production topology](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9ffa488d8c2a1cc10017edcbd0/docs/production-topology.md) describes the partner services. The [API health endpoint](https://api-v2.financesavi.com/healthz) is a basic availability check, not proof that an open PR is live. The [D4 release](https://github.com/cheapreats/ce/releases/tag/D4-team3) and [D4 submission](deliverables/D4.md) identify the tagged baseline and separately pinned features.
+The successful D4 development/production configuration jobs and their limits remain in the [D4 deployment evidence](deliverables/D4-verification.md#deployment-evidence). They are retained as history, separate from current release verification.
 
 ### GitHub Actions Resource Policy
 
@@ -386,14 +499,13 @@ The [production topology](https://github.com/cheapreats/ce/blob/e663f4ebbc6eec9f
 
 ### Maintenance
 
-For feature-level handover, use the contacts and pinned revisions in [D4 submission](deliverables/D4.md); partner release approval, runtime secrets, and mobile distribution remain with Savi. The [setup, diagnostics, and rollback checklist](deliverables/D4-verification.md#maintainer-handover-and-recovery) identifies configuration files, health/log checks, and the partner's reviewed rollback process. Contacts identify the original implementers, not a new long-term support agreement.
+Use the [developer handoff](docs/developer-handoff.md) for code ownership boundaries, service configuration, diagnostic commands, safe feature disablement, and the partner-managed rollback procedure. Savi's repository/environment administrators handle access, secrets, release approval, and distribution; the original feature authors remain documented in the D4 submission for historical context.
 
-
-- Keep backend validators, client contracts, and native renderers aligned when adding calculation operations, view capabilities, or Wallet fields.
-- Preserve existing client payloads and stored definitions when extending contracts; run compatibility and persistence tests alongside new-feature tests.
-- Recheck authorization on data refresh and clear profile-specific UI state on sign-out or profile changes.
-- Use the backend's `WIDGET_CALCULATION_DISABLED_OPERATIONS` setting to disable specified calculation operations when needed; stored definitions and history remain readable. Follow the partner's configuration procedures.
-- Diagnose local services with `make dev-status` and use the partner's [operational playbooks](https://github.com/cheapreats/ce/tree/main/docs/infra_playbooks) for service maintenance. Do not log secrets or full financial payloads.
+- Keep backend validators, client contracts, and native renderers aligned when extending calculations, views, or Wallet fields.
+- Preserve older client payloads and stored definitions, and test compatibility alongside new behavior.
+- Recheck authorization on refresh and clear profile-specific UI state on sign-out or profile changes.
+- Diagnose services with `make dev-status`, health/log checks, and the partner's [operational playbooks](https://github.com/cheapreats/ce/tree/main/docs/infra_playbooks).
+- Before release, follow the [integration order and known limitations](deliverables/D5-handoff.md#integration-and-release-work), then verify the complete user flow on the actual client/API pair.
 
 ## Coding Standards and Guidelines
 
@@ -403,6 +515,8 @@ Keep UI behavior consistent with Savi components. Keep financial values backed b
 
 ## Deliverable Documents
 
+- [D5 handoff: implementation status, version notes, and partner delivery](deliverables/D5-handoff.md)
+- [Developer handoff: setup, extension points, testing, and operations](docs/developer-handoff.md)
 - [D4 submission: release, pull requests and owners](deliverables/D4.md)
 - [D4 testing, CI/deployment evidence, and handover](deliverables/D4-verification.md)
 - [D3 individual contributions](deliverables/D3/Individual_Contributions_Deliverable3.md)
@@ -413,14 +527,16 @@ Keep UI behavior consistent with Savi components. Keep financial values backed b
 - [D1 technical design](deliverables/D1/technical-design.md)
 - [D1 implementation and validation plan](deliverables/D1/implementation-and-validation-plan.md)
 
-The D1 documents record the original requirements and design. D2, D3 and D4 documents preserve the work and decisions for those deliverables. This README describes the widget workflow and the additional Phase 2 capabilities, with implementation references for each.
+The D1 documents record the original requirements and design. D2, D3 and D4 documents preserve the work and decisions for those deliverables. This README is updated for D5 handoff and distinguishes currently merged source from separately runnable open features. Earlier deliverables retain their original decisions and verification snapshots.
 
 ## Phase 2 Improvement Highlight
 
-Phase 2 goes beyond the original widget-focused scope: users can request bounded financial calculations, save custom Transactions views, choose Wallet fields, remove account grouping, and design an app theme. These additions reuse the partner's authentication, financial data, native UI, and storage while adding validated contracts, explicit confirmation, reversible interactions, and feature-specific tests. The original widget workflow also gains clearer previews, safer editing, and conversational exploration of its figures.
+Phase 2 goes beyond the original widget-focused scope: users can request bounded financial calculations, track monthly/category budgets and spending forecasts, save custom Transactions views, choose Wallet fields, synchronize personal Wallet layouts, confirm folder removal, and design an app theme. These additions reuse the partner's authentication, financial data, native UI, and storage while adding validated contracts, explicit confirmation, reversible interactions, and feature-specific tests. The original widget workflow also gains clearer previews, safer editing, and conversational exploration of its figures.
 
 ### Demo Video
 
+**D5 demonstration:** the team will upload the final link later. The D4 recording below is retained in the meantime.
+
 https://github.com/user-attachments/assets/108cd13b-0c02-4933-913a-c606b961ffe6
 
-Recorded Ask Savi walkthrough and project learnings (5 min 45 sec, with music). Feature availability is determined by the version matrix above; the recording is not an installable release or evidence that all branches are deployed together.
+D4 recorded Ask Savi walkthrough and project learnings (5 min 45 sec, with music), retained for context. It demonstrates the version recorded at that time. For the latest folder/sync behavior, use the current PR walkthroughs and this guide; the video does not demonstrate a combined D5 release. When the D5 recording is uploaded, update this section with the final link and the demonstrated version.
