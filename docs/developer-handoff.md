@@ -22,7 +22,7 @@ Primary setup references: [CE local environment](https://github.com/cheapreats/c
 
 ### 1. Clone and select one application snapshot
 
-For combined D5 verification, use the pinned `demo/all-unmerged` snapshot in the [version notes](../deliverables/D5-handoff.md#version-notes). For isolated pre-merge feature review, use the individual captured PR revisions there. For continued development after delivery, use the integrated version produced by Savi's scheduled merges; its official main SHA is recorded once integration completes. Use one checkout for API and mobile. The captured pre-merge main does not yet contain the whole agreed final feature set.
+The recorded combined D5 check uses the pinned `demo/all-unmerged` snapshot in the [version notes](../deliverables/D5-handoff.md#version-notes). It excludes the current #9084 library extension; use that PR's pinned head for its isolated checks, and include it before the next full-scope integration run. For isolated pre-merge feature review, use the individual captured PR revisions there. For continued development after delivery, use the integrated version produced by Savi's scheduled merges; its official main SHA is recorded once integration completes. Use one checkout for API and mobile. The captured pre-merge main does not yet contain the whole agreed final feature set.
 
 Read CE's root instructions and the relevant `sba-mobile/` and `sf1/` instructions. Preserve a dirty checkout before changing revisions. For a later contribution, follow CE's documented version-control tool order and create a descriptive feature/fix branch from the appropriate base.
 
@@ -128,6 +128,7 @@ Paths marked with an open PR are present in that feature snapshot; do not expect
 | Native widget contract/rendering | `sf1/widgettree/`; `sba-mobile/components/ai-widgets/WidgetRendererRegistry.tsx` | Add allowlisted components/bindings with matching server validation and mobile rendering. Reject executable/generated code. |
 | Generation and saved definitions | `sf1/api/rpc/handlers/generate_supported_widget_view/`; `sf1/api/rpc/handlers/manage_ai_widgets/` | Keep authentication, scope confirmation, duplicate-save protection, and revision checks on the server. |
 | Saved-widget library/detail | `sba-mobile/screens/widgets/SavedAiWidgetScreen.tsx`; `docs/ai-widgets/US-03/` | Keep cloud definitions separate from refreshed snapshots and device-local Overview placement. Clear stale values on profile changes. |
+| Widget library discovery (#9084) | `sba-mobile/screens/widgets/MyWidgetsScreen.tsx`, `widgetLibraryView.ts`, `useWidgetLibraryPreferences.ts`; `sba-mobile/services/widgets/widgetLibraryPreferenceService.ts` | Keep selectors local to presentation; preserve counts, stable ties, profile/user isolation, hydration/write ordering, and explicit storage retry. Sorting must not reorder Overview or refetch financial data. |
 | Calculations (#8185) | `sf1/widgettree/calculation*`; calculation handlers under `manage_ai_widgets/`; `sba-mobile/services/widgets/customCalculationService.ts` | Update typed plan validation, evaluator, hash/response checks, renderer bindings, and security/financial tests together. The mobile service does not execute financial formulas. |
 | Budgets and forecasts (#8883) | `sf1/api/aiwidgets/budget.go`, `category_budget.go`, `spending_forecast.go`; `sba-mobile/components/ai-widgets/SavedBudgetWidgetEditor.tsx`; `sba-mobile/services/widgets/` | Preserve confirmed intent/scope, shared financial snapshots, same-ID editing, missing-limit/conversion handling, forecast evidence, and source-data retention on widget deletion. Integrate after #8185. |
 | Transactions views (#8481) | `sba-mobile/components/custom-views/`; saved-filter/list-transactions handlers and hermetic definitions | Preserve older saved-filter payloads and view definitions during unrelated updates. Test apply/save/Undo and scope/query bounds. |
@@ -152,6 +153,7 @@ From `sba-mobile/`, after `npm ci`:
 | Snapshot / affected feature | Focused command |
 | --- | --- |
 | Merged theme workflow | `npm test -- --runInBand theme/customTheme.spec.ts` |
+| Library discovery (#9084) | `npm test -- --runInBand screens/widgets/widgetLibraryView.spec.ts screens/widgets/useWidgetLibraryPreferences.spec.ts services/widgets/widgetLibraryPreferences.spec.ts services/widgets/widgetLibraryPreferenceService.spec.ts` |
 | Calculations or Transactions | `npm test -- --runInBand services/widgets/customCalculationService.spec.ts` |
 | Budgets / forecasts | `npm test -- --runInBand services/widgets/budgetWidget.spec.ts services/widgets/categoryBudget.spec.ts services/widgets/budgetInvariants.spec.ts` |
 | Transactions | `npm test -- --runInBand components/custom-views/CustomViewPreviewCard.spec.tsx` |

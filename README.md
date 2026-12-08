@@ -32,7 +32,7 @@ The final D5 delivery is the combined Savi application containing the already-me
 
 Savi automatically deploys merged CE changes through its existing deployment process. Savi's staff already manage the environments, credentials, feature rollout, and application distribution. These responsibilities remain within Savi's established operation. Future contributors can use the [developer guide](docs/developer-handoff.md) for local setup and maintenance.
 
-The tables distinguish the agreed final functionality from its current integration status. The team-designated [demo/all-unmerged](https://github.com/cheapreats/ce/tree/demo/all-unmerged) branch provides the combined snapshot for [final-delivery validation](#final-delivery-validation) while Savi schedules the official merges. The tested snapshot includes the final PR submissions and integration-specific conflict resolutions; it has its own pinned revision.
+The tables distinguish the agreed final functionality from its current integration status. The team-designated [demo/all-unmerged](https://github.com/cheapreats/ce/tree/demo/all-unmerged) branch provides the combined snapshot for [final-delivery validation](#final-delivery-validation) while Savi schedules the official merges. The tested snapshot includes the 10 PR heads captured for that run and integration-specific conflict resolutions. Yifei Yang's library extension [#9084](https://github.com/cheapreats/ce/pull/9084) is also in final delivery, but its current revision is outside that tested snapshot; its separate verification is recorded below.
 
 ## Key Features
 
@@ -44,6 +44,7 @@ The tables distinguish the agreed final functionality from its current integrati
 | Compare and save designs | Browse Bar, Donut, and daily Line previews for category spending; other supported views provide one preview. Edit scope before saving one private definition and adding it to Overview. | [PR #6598](https://github.com/cheapreats/ce/pull/6598), [confirmation improvements #8394](https://github.com/cheapreats/ce/pull/8394), [#8460](https://github.com/cheapreats/ce/pull/8460) | Merged |
 | Reopen and refresh saved widgets | Load the saved definition without regenerating its design, then refresh authorized financial data. | [PR #6586](https://github.com/cheapreats/ce/pull/6586) | Merged |
 | Manage widget visibility | Search/filter the library and show or hide entries on Overview without deleting the saved widget. | [PR #6586](https://github.com/cheapreats/ce/pull/6586), [US-03 guide](https://github.com/cheapreats/ce/tree/main/docs/ai-widgets/US-03) | Merged |
+| Find widgets with scoped filters and sorting | Combine placement, type, date and word-based search; see contextual counts, remove criteria, and sort the library. Restore type/placement/sort per personal profile on this device without changing dashboard order. | [PR #9084 — Yifei Yang](https://github.com/cheapreats/ce/pull/9084) | Open; mobile-only; independent of #8185 |
 | Refine a saved widget | Request a supported presentation change, compare Before/After, and explicitly Apply or Discard. Undo/Redo navigates accepted design revisions. | [PR #6736](https://github.com/cheapreats/ce/pull/6736) | Open; use its feature snapshot |
 | Remove an unwanted widget | Remove a widget from the library and dashboard with confirmation, cancellation, and undo support. Imported copies remain independent. | [PR #6602](https://github.com/cheapreats/ce/pull/6602) | Merged |
 
@@ -89,6 +90,14 @@ The backend stores the private native definition, including its component tree a
 **User story:** As a Savi user, I want to choose which widgets appear on Overview so useful information is easy to reach.
 
 The widget library connects built-in and saved entries to Overview visibility preferences. Initial saving adds the widget to Overview; hiding it preserves its cloud definition. Dashboard placement is device-local and scoped to the profile, rather than a replacement for cloud storage.
+
+#### Find widgets and restore a library view
+
+**User story:** As a Savi user, I want to narrow and sort my widget library so I can find visible or saved-for-later widgets without rearranging Overview.
+
+Yifei Yang's #9084 extends the existing library with independent placement and type filters, combined search/date criteria, contextual counts, removable chips, and five stable sorting modes: Dashboard order, Name A–Z, Name Z–A, Newest created, and Recently updated. Search matches all supplied literal words, ignoring case and Latin accents. Sorting changes the library presentation, not dashboard order or visibility.
+
+Type, placement, and sort are restored locally per signed-in user and personal profile. Search text, dates, widget/account IDs, and financial values are excluded from the preference record. Pending or partial loading is visible; late reads cannot replace a newer user selection, and old-profile responses cannot change the active view. Storage errors preserve the current view and offer **Retry view settings**.
 
 #### Refine a widget and undo changes
 
@@ -198,11 +207,13 @@ Use synthetic accounts with income, expenses, refunds, and transfers, plus an ac
 
 ### Reopen and organize widgets
 
-1. Open **Customize Widgets** and locate a saved widget using the library's search or filters.
-2. Open it and refresh its financial data without generating a new design.
-3. Show or hide the widget on Overview, then return to Overview to check the result.
+1. Open **Overview → Customize Widgets** and locate a saved widget using search or type/date filters.
+2. With #9084 included, choose **On Overview** or **Saved for later**, combine the other criteria, inspect contextual counts, and select a sorting mode.
+3. Remove one active chip to clear that criterion. For empty results, **Show other widgets** clears placement only; **Reset view** clears the complete view's filters and sorting.
+4. Open a saved native widget and refresh its data without generating another design. Show or hide it, then return to Overview to check the result.
+5. On the #9084 client, reopen the library under the same personal profile to restore type, placement, and sort. Switch profiles and confirm the view settings stay separate; search text and dates are not restored.
 
-**Expected result:** Hiding preserves the saved definition. Reopening uses the saved scope and current account permissions; device placement and the cloud definition have separate storage responsibilities.
+**Expected result:** Hiding preserves the saved definition. Library sorting does not reorder Overview or trigger a financial refetch. Reopening uses the saved scope and current permissions. Library selectors, device placement, and cloud definitions retain separate storage responsibilities. The #9084 steps require its feature snapshot until it is added to the combined application.
 
 ### Refine or remove a widget
 
@@ -276,8 +287,8 @@ On the enabled personal Wallet sync/folder snapshot:
 
 | Rubric focus | Concrete user-facing behavior | Implementation reference |
 | --- | --- | --- |
-| User experience | Confirm scope and compare previews before saving; search/filter the widget library; use explicit Save/Cancel, Apply/Discard, and Try/Keep/Revert choices. Feedback distinguishes a temporary preview from a saved change. | [Design/confirmation #6598](https://github.com/cheapreats/ce/pull/6598), [#8394](https://github.com/cheapreats/ce/pull/8394), [library #6586](https://github.com/cheapreats/ce/pull/6586), [themes #7727](https://github.com/cheapreats/ce/pull/7727) |
-| Responsiveness | Reopening a saved native widget refreshes its values without another AI generation. Transactions summary cards keep a stable loading/result height and reuse cached nearby results. Loading, empty, and failed states remain distinct. | [Saved-widget refresh #6586](https://github.com/cheapreats/ce/pull/6586), [Transactions #8481](https://github.com/cheapreats/ce/pull/8481) |
+| User experience | Confirm scope and compare previews before saving; narrow the library with combined criteria, contextual counts, and stable sorting; use explicit Save/Cancel, Apply/Discard, and Try/Keep/Revert choices. Feedback distinguishes a temporary preview from a saved change. | [Design/confirmation #6598](https://github.com/cheapreats/ce/pull/6598), [#8394](https://github.com/cheapreats/ce/pull/8394), [library #6586](https://github.com/cheapreats/ce/pull/6586), [library discovery #9084](https://github.com/cheapreats/ce/pull/9084), [themes #7727](https://github.com/cheapreats/ce/pull/7727) |
+| Responsiveness | Reopening a saved native widget refreshes its values without another AI generation. Library filtering/sorting uses already-loaded entries without another API/AI call. Transactions summary cards keep a stable loading/result height and reuse cached nearby results. Loading, empty, and failed states remain distinct. | [Saved-widget refresh #6586](https://github.com/cheapreats/ce/pull/6586), [Transactions #8481](https://github.com/cheapreats/ce/pull/8481) |
 | Error handling and robustness | Offer operation-specific retry; preserve a cloud-saved widget if initial dashboard placement fails; reject stale revision writes and unauthorized scopes; clear stale profile data; offer Undo only where the current state permits it. | [Save/recovery #6598](https://github.com/cheapreats/ce/pull/6598), [refinement #6736](https://github.com/cheapreats/ce/pull/6736), [Wallet sync #8468](https://github.com/cheapreats/ce/pull/8468), [folder changes #9046](https://github.com/cheapreats/ce/pull/9046) |
 
 These are the implemented interactions to demonstrate in the final user flow. The validation section records what was actually executed; it supplies no measured response-time benchmark. The recovery table below explains what a user should do when a request, save, refresh, or synchronization fails.
@@ -293,6 +304,7 @@ These are the implemented interactions to demonstrate in the final user flow. Th
 | Save or revision conflict | Reopen the current saved definition before applying the intended change again. If saving succeeded but Overview placement failed, reopen from the library and retry placement. | The existing identity and revision are preserved; avoid creating duplicate copies as a recovery step. |
 | A Wallet field is unavailable | Check that the account has that applicable saved value and that you own it. Edit account details through the standard account flow if needed. | A display preference does not fabricate or change the source value. |
 | Wallet changed on another device | Let sync apply the current server layout, then make the intended folder/order change again. Offline edits remain local pending reconnection. | The revision conflict is visible; an unsaved local edit is not silently claimed as synchronized. |
+| Library results are empty or view settings fail to restore | Remove a criterion, use Show other widgets to clear placement, or Reset view to clear filters/sort. Retry view settings when offered after a storage error. | In-session selectors remain usable; missing/loading data is not presented as a complete zero count. These controls belong to #9084. |
 | A theme fails to save | Keep or revert the trial deliberately, then retry saving when connectivity returns. | Trial appearance and saved account theme remain distinct. |
 
 Use **Customize Widgets** to hide a widget when you only want to remove it from Overview. Hiding preserves its saved definition; use its removal action when you intend to remove the entry. Show/hide and Overview placement are profile-scoped device preferences, so reinstalling is not a recovery method for them. Saved native definitions remain on the server, subject to account access.
@@ -355,6 +367,7 @@ Model use differs by workflow. Calculation planning sends the user's request, cl
 | Stored content | Persistence and ownership |
 | --- | --- |
 | Native widgets and calculations | Private backend definitions with revision checks; refreshed data is separate from the definition. |
+| Library view preferences (#9084) | Device-local type, placement, and sort, keyed by user and personal profile. Search text/dates and financial values are not stored; changing library sorting does not write dashboard placement. |
 | Dashboard placement | Device-local, profile-scoped preferences and recoverable initial placement. |
 | Custom Transactions views | Existing saved-filter documents with an additional validated view definition. |
 | Wallet fields | Account-level `walletFields` preferences; changing them requires ownership. |
@@ -383,6 +396,7 @@ The project includes mobile unit/component tests, Go validation and handler test
 | --- | --- |
 | Widget creation and persistence | Confirmation, consistent previews, selection, cancellation, repeated save, and placement recovery. `widgetDesignSlice.spec.ts`, `WidgetDesignMessage.spec.tsx`, and `monthly-widget-design-rpc.hermetic.ts`. |
 | Budgets and forecasts | Intent clarification, consistent presentation snapshots, saved editing, limits/missing data, payer shares, refunds, ownership, and forecast evidence. `budgetWidget.spec.ts`, `categoryBudget.spec.ts`, `budgetInvariants.spec.ts`, and budget/forecast RPC definitions in #8883. |
+| Library discovery (#9084) | Combined criteria/counts, stable sorting, empty-result recovery, scoped preference restore/save, profile races, and storage errors. `widgetLibraryView.spec.ts`, `useWidgetLibraryPreferences.spec.ts`, `widgetLibraryPreferences.spec.ts`, and `widgetLibraryPreferenceService.spec.ts`. |
 | Custom calculations | Exact arithmetic, invalid operands, ownership, rate limits, plan-hash validation, revisions, and refresh. `sf1/widgettree/calculation_test.go`, `manage_ai_widgets/calculation_security_test.go`, `customCalculationService.spec.ts`, and `customCalculation-rpc.hermetic.ts`. |
 | Custom Transactions views | Apply/save/Undo, grouping, bounded queries, currency-separated summaries, saved-view compatibility, and profile-switch races. `CustomViewPreviewCard.spec.tsx`, saved-filter handler tests, and `listTransactions-custom-view-rpc.hermetic.ts`. |
 | Wallet fields | Explicit confirmation, missing/inapplicable values, owner-only updates, and show/remove/Undo. `AccountFieldWidgetChatCard.spec.tsx`, `WalletFieldPreview.spec.tsx`, and `updateAccount-walletFields-rpc.hermetic.ts`. |
@@ -400,7 +414,7 @@ The team-selected **`demo/all-unmerged` integrated snapshot** is the target for 
 
 | Check | Actual result | Evidence / interpretation |
 | --- | --- | --- |
-| Included final PR submissions | Passed: 10/10 captured PR heads are ancestors of this snapshot. | Covers calculations, budgets, Transactions, refinement, authorization, Wallet fields/sync/folders, and the supporting test follow-up. |
+| Source coverage of tested snapshot | 10/10 originally captured PR heads are ancestors; current #9084 is not included. | Existing results cover that earlier combined source. The latest library selectors/preferences implementation needs integration and a new combined check. |
 | RPC access catalog | Passed: 558 security declarations verified. | Local `node scripts/access-catalog/generate.mjs --check` on the integrated checkout. |
 | Mobile TypeScript | Failed: checker reports 15 new diagnostics against its baseline. | [TypeScript job](https://github.com/cheapreats/ce/actions/runs/47942168699/job/147058915006); includes the `ACCOUNT_FIELDS` presentation mapping, account-field catalog typing, navigation/test mocks, and folder/sync types. |
 | Mobile lint | Failed: 4 errors; 4,340 warnings reported. | [Mobile validation job](https://github.com/cheapreats/ce/actions/runs/47942168699/job/147058914951); import ordering, hook dependencies, and the `BudgetEditService.ts` filename. |
@@ -412,15 +426,16 @@ The team-selected **`demo/all-unmerged` integrated snapshot** is the target for 
 | RPC hermetic integration | Not run | [Isolated API/MongoDB/Redis integration job](https://github.com/cheapreats/ce/actions/runs/47942174272/job/147059720122); Full suite skipped after the ledger preflight failed: 12/13 Bazel targets passed, with two calculation-details assertions failing in the remaining target. |
 | Normal-app device walkthrough | Not rerun during this check. | The branch author records an earlier API build and Android app launch; the D5 video will be uploaded separately. |
 
-**Overall: the integrated snapshot is not a passing release check.** The observed mobile type/lint failures remain, and skipped tests are explicitly unverified. Use the [diagnostic notes](deliverables/D5-handoff.md#integrated-snapshot-diagnostics) and linked jobs for the next fixes. These results certify only what ran at the pinned demo snapshot; Savi's eventual main merges and deployment have their own revision.
+**Overall: the integrated snapshot is not a passing release check.** The observed mobile type/lint failures remain, and skipped tests are explicitly unverified. Use the [diagnostic notes](deliverables/D5-handoff.md#integrated-snapshot-diagnostics) and linked jobs for the next fixes. These results certify only what ran at the pinned demo snapshot and do not cover the added #9084 implementation. Savi's eventual main merges and deployment have their own revision.
 
-#### Earlier feature-level evidence
+#### Feature-level evidence
 
-The table below retains the December 7 pre-integration capture. Functional results are author-reported at the revisions identified inside each PR; carried-forward or earlier results are labeled. Its CI column describes those individual PR heads, rather than the integrated snapshot tested above.
+The table below retains the December 7 pre-integration capture and the separately added #9084 capture. Functional results are author-reported at the revisions identified inside each PR; carried-forward or earlier results are labeled. Its CI column describes those individual PR heads, rather than the integrated snapshot tested above.
 
 | Delivery area | Recorded functional validation | CI observed at the captured PR head |
 | --- | --- | --- |
 | Merged widget, selection, library, removal, and theme baseline | Historical walkthrough/test evidence is retained in the [D4 record](deliverables/D4-verification.md). | Included in the combined regression still to be recorded after integration. |
+| Library discovery — Yifei [#9084](https://github.com/cheapreats/ce/pull/9084#verification) | PR reports 227 tests across 10 suites passed; changed-file lint: 0 errors, 9 existing warnings. Its typecheck reports one diagnostic reproduced on the unchanged base. | Captured metadata rerun was in progress; [a previous same-head Required Checks run failed](https://github.com/cheapreats/ce/actions/runs/47947593581/job/147083118072). No completed green aggregate is claimed. This code is outside the tested demo snapshot. |
 | Calculations / security [#8185](https://github.com/cheapreats/ce/pull/8185#verification) | PR reports 164/164 restoration mobile tests and 8/8 Go targets passing; focused calculation RPC evidence is also recorded. | [Mobile tests passed](https://github.com/cheapreats/ce/actions/runs/47470139717/job/145530120398); [mobile validation failed](https://github.com/cheapreats/ce/actions/runs/47470139717/job/145530120422); backend/hermetic jobs skipped. |
 | Budgets / forecasts [#8883](https://github.com/cheapreats/ce/pull/8883#verification) | Carried-forward source evidence: 32/32 real-model intent cases, 196/196 mobile tests, 6/6 Go targets, and 2/2 budget RPC workflows passed. | [Static gates failed](https://github.com/cheapreats/ce/actions/runs/47419321476/job/145343773536) and [Required Checks failed](https://github.com/cheapreats/ce/actions/runs/47419321476/job/145354665552); hermetic job skipped. |
 | Transactions [#8481](https://github.com/cheapreats/ce/pull/8481#verification) | PR reports 15/15 Go targets passed; local hermetic run: 493 passed, 1 failed, 1 skipped; related Jest run: 7,670 passed, 3 failed. | [Mobile tests passed](https://github.com/cheapreats/ce/actions/runs/47530197453/job/145711204662); [mobile validation failed](https://github.com/cheapreats/ce/actions/runs/47530197453/job/145711204721); backend/hermetic jobs skipped. |

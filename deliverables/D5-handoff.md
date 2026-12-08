@@ -10,6 +10,7 @@ This record accompanies the updated [user README](../README.md) and [developer h
 | --- | --- | --- |
 | Original generation, selection/save, library/refresh, and removal | #6593, #6598, #6586, #6602 merged | Available in source; verify the actual installed client/API pairing before claiming release availability. |
 | Theme generation and confirmation improvements | #7727, #8394, #8460 merged | Follow capability, entitlement, and feature-flag requirements. |
+| Widget library discovery — Yifei Yang | #9084 open; mobile-only, based on refreshed main and merged #6586 | Included in final delivery. No dependency on #8185 or new backend contract. The captured current head is absent from the previously tested demo snapshot. |
 | Calculations, budgets/forecasts, and Transactions views | #8185, #8883, #8481 open; budgets and Transactions depend on calculations | All are included in final delivery. Review feature snapshots before integration; preserve dependency order when Savi merges them. |
 | Native refinement and saved-plan authorization | #6736 and #8535 open | Included in final delivery; awaiting Savi integration. |
 | Wallet fields | #8326 open | The captured source catalog contains multiple fields, despite the older interest-rate-only PR title/description. |
@@ -26,6 +27,7 @@ PR links identify Team 3's final changes. The full SHAs below pin the current PR
 | --- | --- | --- |
 | Team-designated combined validation snapshot | [demo/all-unmerged](https://github.com/cheapreats/ce/tree/fa01ce50c514a653d23fdf7c7984b123ed7e4487) | `fa01ce50c514a653d23fdf7c7984b123ed7e4487` |
 | Inspected current main baseline | [CE main](https://github.com/cheapreats/ce/tree/4b085d628d0654cb35eeff5a50c665e49518ec72) | `4b085d628d0654cb35eeff5a50c665e49518ec72` |
+| Widget library filters, sorting, and scoped view preferences — Yifei | [#9084](https://github.com/cheapreats/ce/pull/9084) | `288b02fd332aa3f5b4dd2e9935bbd659231145fa` |
 | Custom calculations | [#8185](https://github.com/cheapreats/ce/pull/8185) | `9f6390c1c87736b5c65497a1bf9268cdf0dcb5a0` |
 | Budgets and spending forecasts | [#8883](https://github.com/cheapreats/ce/pull/8883) | `c964d7268d2363108df355bb54ae5f1aed08cbd8` |
 | Custom Transactions views | [#8481](https://github.com/cheapreats/ce/pull/8481) | `dfaa16c66d2db03f3acb0171f2079fed679b82e0` |
@@ -61,9 +63,17 @@ The [D4 release](https://github.com/cheapreats/ce/releases/tag/D4-team3), [D4 su
 
 ## Integrated snapshot diagnostics
 
-**Target:** the combined validation snapshot pinned above, based on the branch author's main reference `4ee863a6df`. Git ancestry checks confirm all 10 final PR heads in this record are included. The branch also contains hand-resolved saved-widget/budget/refinement integration, recomputed RPC count constants, a transfer-rule adjustment in calculation details, and removal of a development-only pending Transactions preview row. The checked snapshot is a demo/rehearsal state, not an official production merge or deployment.
+**Target:** the combined validation snapshot pinned above, based on the branch author's main reference `4ee863a6df`. Git ancestry checks confirm the 10 PR heads originally captured for the run are included. The later-added current #9084 revision is not an ancestor, so these runs do not cover that library extension. The branch also contains hand-resolved saved-widget/budget/refinement integration, recomputed RPC count constants, a transfer-rule adjustment in calculation details, and removal of a development-only pending Transactions preview row. The checked snapshot is a demo/rehearsal state, not an official production merge or deployment.
 
 **Runs:** [CI Main](https://github.com/cheapreats/ce/actions/runs/47942168699) and [Hermetic Tests](https://github.com/cheapreats/ce/actions/runs/47942174272), both dispatched against the exact same snapshot on December 7, 2026. Actual outcomes are in the [README result table](../README.md#integrated-snapshot-results).
+
+### Widget library extension coverage
+
+Yifei Yang's [#9084](https://github.com/cheapreats/ce/pull/9084) adds placement/type/date/search combinations, contextual counts, stable sorting, removable criteria, and local view preferences scoped to the signed-in user and personal profile. It extends the merged widget library, is based on refreshed main, and is independent of #8185; no backend endpoint or database migration is added.
+
+Its captured head is pinned in the version table. GitHub comparison confirms that head is not contained in the tested demo revision, and `widgetLibraryView.ts`, `WidgetLibraryResults.tsx`, and `widgetLibraryPreferenceService.ts` are absent from that snapshot. The earlier 10/10 ancestry result remains valid for the original set; it is not an 11/11 final-scope pass. Include #9084 in the next integrated snapshot before recording a combined result for the expanded delivery.
+
+The [PR's verification record](https://github.com/cheapreats/ce/pull/9084#verification) reports 227 passing mobile tests across 10 suites, focused lint with no errors and nine existing warnings, and a full typecheck with one `formatHundredths` diagnostic independently reproduced on its base. At capture, a metadata rerun was in progress and an earlier same-head Required Checks run had failed. These are independent PR reports/checks; no new application or device test was run for this documentation addition.
 
 ### Mobile diagnostics
 
@@ -116,7 +126,7 @@ Application build, type/lint, and integration outcomes come from the linked CI r
 ## Integration and release work
 
 1. **Deliver the agreed PR set.** The latest team PRs in the version table, together with already-merged team work, define final delivery. Savi schedules the merges and automatically deploys the merged CE code using its existing environments. Keep source status accurate until integration finishes.
-2. **Respect dependencies.** Integrate #8185 before budget increment #8883 and Transactions #8481; integrate the saved-plan authorization follow-up #8535 with the final saved-widget behavior. Recheck dependency ancestry after rebasing and verify saved-filter, calculation, and budget compatibility together.
+2. **Respect dependencies.** Include the independent mobile library extension #9084 with the final widget screens; rerun the library/profile regressions and combined checks because it is outside the tested demo snapshot. Integrate #8185 before budget increment #8883 and Transactions #8481; integrate the saved-plan authorization follow-up #8535 with the final saved-widget behavior. Recheck dependency ancestry after rebasing and verify saved-filter, calculation, and budget compatibility together.
 3. **Stage Wallet changes.** Follow the documented sequence #8468 → #8896 → #9046. Savi owns its rollout controls and the timing of enabling sync and chat changes. Retain the existing offline, conflict, first-sync, and compatible-client behavior when integrating.
 4. **Resolve folder chat feedback.** #8896/#9046 report that shared reply filtering can suppress folder summaries/refusal reasons, and routing can fall back to a generic sentence. Verify the server-written response/routing correction and a real chat walkthrough before treating folder chat as complete. A generic reply is not proof that an action occurred.
 5. **Verify on the release pairing.** Run required CI on the chosen revision and the relevant device walkthroughs. Include cancellation, save/reopen/refresh, profile isolation, empty data, recovery, and feature-specific Undo/conflict behavior. Record the tested platform and results; no cross-platform pass is inferred from one device.
