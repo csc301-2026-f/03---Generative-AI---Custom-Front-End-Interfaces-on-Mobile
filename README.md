@@ -94,8 +94,6 @@ Users can customize and inspect the result before saving:
 - **Save or cancel:** save one private widget and add it to Overview, or cancel without creating a widget. Retrying a save does not create duplicates.
 - **Open the saved result:** after successful saving and placement, **View widget** opens the saved widget directly. If dashboard placement fails after cloud saving succeeds, the saved definition remains available and placement can be retried.
 
-Yiting Gao's [#9107](https://github.com/cheapreats/ce/pull/9107) adds the guided pickers, expanded previews, and clearer recovery feedback. Account search preserves the proposed selection even when filtering hides it. Month entry accepts `YYYY-MM` or `YYYYMM`; timezones show current UTC offsets and retain manual entry. Picker changes apply only on **Done**; **Cancel** discards them. Expanded previews reuse the validated snapshot, retain signed amounts and separate currencies, and offer **Back to designs** without selecting or saving a widget. Compact sheets and keyboard-aware actions keep controls reachable.
-
 #### Save, reopen, and refresh
 
 **User story:** As a Savi user, I want to reopen a saved widget so I can reuse it without repeating my request.
