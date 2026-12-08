@@ -41,7 +41,7 @@ The tables distinguish the agreed final functionality from its current integrati
 | Use case | User-facing behavior | Implementation evidence | Source status, December 7 |
 | --- | --- | --- | --- |
 | Generate a supported financial view | Describe a view in Ask Savi, confirm its scope, and preview category spending, monthly expense total, expense trend, expense comparison, or a transaction list. | [PR #6593](https://github.com/cheapreats/ce/pull/6593) | Merged |
-| Compare and save designs | Browse Bar, Donut, and daily Line previews for category spending; other supported views provide one preview. Edit scope before saving one private definition and adding it to Overview. | [PR #6598](https://github.com/cheapreats/ce/pull/6598), [confirmation improvements #8394](https://github.com/cheapreats/ce/pull/8394), [#8460](https://github.com/cheapreats/ce/pull/8460) | Merged |
+| Preview, customize, and save views | Preview category spending through Bar/Donut/daily Line designs, plus monthly totals, trends, comparisons, and transaction lists. Edit account information before saving. Save one private widget to Overview. | [PR #6598](https://github.com/cheapreats/ce/pull/6598), [PR #8394](https://github.com/cheapreats/ce/pull/8394), [PR #8460](https://github.com/cheapreats/ce/pull/8460), [PR #9107](https://github.com/cheapreats/ce/pull/9107) | Core flow all merged; #9107 open. |
 | Reopen and refresh saved widgets | Load the saved definition without regenerating its design, then refresh authorized financial data. | [PR #6586](https://github.com/cheapreats/ce/pull/6586) | Merged |
 | Manage widget visibility | Search/filter the library and show or hide entries on Overview without deleting the saved widget. | [PR #6586](https://github.com/cheapreats/ce/pull/6586), [US-03 guide](https://github.com/cheapreats/ce/tree/main/docs/ai-widgets/US-03) | Merged |
 | Find widgets with scoped filters and sorting | Combine placement, type, date and word-based search; see contextual counts, remove criteria, and sort the library. Restore type/placement/sort per personal profile on this device without changing dashboard order. | [PR #9084 — Yifei Yang](https://github.com/cheapreats/ce/pull/9084) | Open; mobile-only; independent of #8185 |
@@ -178,6 +178,10 @@ The original MVP remains the baseline for the widget lifecycle. Phase 2 adds the
 
 Calculation version 1 uses a single supported currency with two minor-unit digits and does not perform currency conversion. Theme changes affect components that consume the supported theme tokens; they do not replace every fixed style in the app. Reusable design sharing and arbitrary user-generated executable code are outside the walkthroughs documented here.
 
+**Natural-language flexibility:** The current flow works most reliably when users explicitly describe the financial view, account, and period. Short or ambiguous requests may require rephrasing or further clarification.
+
+An improvement goal is to support less structured prompts, retain relevant context across follow-up messages, and ask targeted questions only for missing details. Users should still review and confirm the interpreted scope before generating a preview.
+
 ## Instructions
 
 ### Access the System
@@ -209,6 +213,8 @@ Delivery uses Savi's existing application, environment configuration, and automa
 ### User Walkthrough
 
 Use synthetic accounts with income, expenses, refunds, and transfers, plus an account or period without eligible transactions. Choose dates that actually contain the fixture data; relative prompts such as "last month" move with the calendar. The examples below require the corresponding merged or open-feature snapshot; account names, currency, and periods should match the test data.
+
+For a more predictable walkthrough, specify the financial view, account, and period—for example, “Compare November 2026 spending with the previous month for my Checking Account.” Broader requests may require clarification.
 
 ### Create a financial view
 
